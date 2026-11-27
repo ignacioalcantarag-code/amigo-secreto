@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amigo Secreto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf6ec;--card:#ffffff;--ink:#2b2320;--muted:#7a6d66;--line:#ecdccb;--soft:#fbeee0;
+  --red:#c8323c;--green:#1f7a4d;--gold:#e7a93b;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#17120f;--card:#231c18;--ink:#f6ece4;--muted:#b3a39a;--line:#3a2f29;--soft:#2c231e;
+    --red:#e04a52;--green:#3fa872;--gold:#f0b84e;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Fredoka,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.xmas{font-family:"Mountains of Christmas",Fredoka,cursive}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+
+/* ---------- ADMIN ---------- */
+header.top{display:flex;align-items:center;gap:14px;margin:8px 0 22px}
+header.top .logo{font-size:48px;line-height:1}
+header.top h1{margin:0;font-size:34px;font-weight:700;color:var(--red)}
+header.top p{margin:2px 0 0;color:var(--muted)}
+.banner{background:#fff4d6;color:#6b4c00;border:1px solid #f0d78c;border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:15px}
+@media (prefers-color-scheme:dark){.banner{background:#3a2f12;color:#f3dc9c;border-color:#5c4a1a}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 2px 0 var(--line)}
+.card h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;font-weight:600;flex:none}
+.hint{color:var(--muted);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=url],textarea,select{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:44px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--red);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.big{font-size:18px;padding:14px 26px}
+.btn.sm{padding:7px 12px;font-size:14px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+details.help{margin-top:12px;background:var(--soft);border-radius:14px;padding:10px 14px}
+details.help summary{cursor:pointer;font-weight:600}
+details.help ol{margin:8px 0 4px;padding-left:20px}
+details.help li{margin:4px 0}
+code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.92em}
+.person{display:grid;grid-template-columns:64px 1fr 1fr 1fr auto;gap:8px;align-items:start;padding:12px;border:1.5px dashed var(--line);border-radius:16px;margin-bottom:10px}
+.person .gustos{grid-column:2 / 5}
+.person .emo{text-align:center;font-size:24px;padding:6px}
+.person .del{background:transparent;border:0;font-size:20px;padding:6px;color:var(--muted)}
+@media (max-width:640px){
+  .person{grid-template-columns:56px 1fr auto}
+  .person .nm{grid-column:2 / 3}
+  .person .ph,.person .em,.person .gustos{grid-column:1 / 4}
+}
+.empty{color:var(--muted);text-align:center;padding:18px;border:1.5px dashed var(--line);border-radius:16px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--soft);border-radius:999px;padding:6px 8px 6px 14px;display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.chip button{border:0;background:transparent;color:var(--muted);font-size:16px}
+.res{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.res:last-of-type{border-bottom:0}
+.res .who{font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.res .wc{font-weight:400;font-size:13px;background:var(--soft);border:0;border-radius:999px;padding:2px 10px;color:var(--muted)}
+.res .to{color:var(--muted);font-size:15px;display:flex;align-items:center;gap:6px;margin-top:2px}
+.res .to .secret{letter-spacing:2px}
+.res .to button{border:0;background:transparent;font-size:16px;padding:0 4px}
+.res .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.res .mini{grid-column:1 / -1}
+.sent{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted)}
+@media (max-width:640px){.res{grid-template-columns:1fr}.res .acts{justify-content:flex-start}}
+.ok{color:var(--green);font-weight:600}
+.bad{color:var(--red);font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2b2320;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50;font-weight:500;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{color:var(--muted);font-size:14px;text-align:center;margin-top:28px}
+
+/* ---------- LISTA DE DESEOS (compartido) ---------- */
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.wish{background:#fff;color:#2b2320;border:1px solid #ecdccb;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;text-align:left}
+.wish img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fbeee0;cursor:zoom-in}
+.wish .noimg{aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:#fbeee0}
+.wish .wt{padding:10px 12px 6px;font-size:15px;word-break:break-word;flex:1}
+.wish .shop{margin:0 10px 10px;justify-content:center;font-size:13px;padding:7px 10px;background:#1f7a4d;color:#fff}
+.wish .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:15px}
+.wempty{color:#8a7a70;background:#fbeee0;border-radius:16px;padding:16px;text-align:center;margin-top:12px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:60;padding:16px}
+.lightbox img{max-width:100%;max-height:90vh;border-radius:12px}
+
+/* ---------- PÁGINA DEL PARTICIPANTE ---------- */
+body.reveal{background:radial-gradient(ellipse at top,#b3262f 0%,#7d1820 55%,#4a0e13 100%) fixed;color:#fff;min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.rv{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:36px 16px 60px;text-align:center}
+.rv .hi{font-size:20px;margin:0;opacity:.95}
+.rv h1{font-size:44px;margin:4px 0 8px;line-height:1.05}
+.rv .sub{opacity:.88;margin:0 0 22px}
+.gift{position:relative;width:190px;height:190px;margin:10px auto 6px;border:0;background:transparent;display:block;animation:wiggle 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-6deg)}88%{transform:rotate(6deg)}92%{transform:rotate(-4deg)}96%{transform:rotate(3deg)}}
+.gift.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0) scale(1)}20%{transform:translateX(-10px) scale(1.05)}40%{transform:translateX(10px) scale(1.08)}60%{transform:translateX(-8px) scale(1.05)}80%{transform:translateX(6px)}}
+.gift .box{position:absolute;left:15px;right:15px;bottom:0;height:120px;background:#2e9d5e;border-radius:8px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15)}
+.gift .lid{position:absolute;left:5px;right:5px;top:44px;height:36px;background:#37b56d;border-radius:8px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s;box-shadow:0 6px 0 rgba(0,0,0,.12);z-index:2}
+.gift .rb{position:absolute;left:50%;width:26px;margin-left:-13px;top:44px;bottom:0;background:var(--gold);z-index:3;transition:opacity .4s}
+.gift .bow{position:absolute;left:50%;top:6px;width:90px;margin-left:-45px;height:44px;z-index:4;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s}
+.gift .bow:before,.gift .bow:after{content:"";position:absolute;top:4px;width:40px;height:36px;border:9px solid var(--gold);border-radius:50% 50% 10% 50%}
+.gift .bow:before{left:0;transform:rotate(-20deg)}
+.gift .bow:after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.gift.open{animation:none}
+.gift.open .lid,.gift.open .bow{transform:translateY(-160px) rotate(-30deg);opacity:0}
+.gift.open .rb{opacity:0}
+.tap{opacity:.92;font-size:17px;margin-top:14px;min-height:52px}
+.result{animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+.rcard{background:#fffaf3;color:#2b2320;border-radius:26px;padding:24px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);margin-bottom:22px}
+.rcard h2{margin:0;font-size:30px;color:#c8323c;line-height:1.1}
+.rcard .lbl{color:#8a7a70;margin:0;font-size:16px}
+.rcard .big-emo{font-size:76px;line-height:1;margin:12px 0 4px}
+.rcard .name{font-size:42px;font-weight:700;color:#c8323c;margin:0;line-height:1.1;word-break:break-word}
+.rcard .joke{color:#7a6d66;font-size:15px;margin:8px 0 0}
+.rcard .box2{background:#fbeee0;border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+.rcard .box2 h3{margin:0 0 4px;font-size:15px;color:#8a7a70;font-weight:500}
+.rcard .box2 p{margin:0;white-space:pre-wrap}
+.rcard .sec{margin-top:22px;text-align:left}
+.rcard .sec h3{margin:0;font-size:20px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rcard .sec h3 button{font-size:13px}
+.facts{display:flex;gap:10px;margin-top:14px}
+.facts div{flex:1;background:#fbeee0;border-radius:16px;padding:12px 8px}
+.facts b{display:block;font-size:18px}
+.facts span{font-size:13px;color:#8a7a70}
+.shh{margin:4px 0 22px;font-size:15px;opacity:.92}
+.rv .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+.rcard .btn.ghost{color:#2b2320;border-color:#ecdccb}
+.rcard input[type=text],.rcard input[type=url]{background:#fff;border-color:#ecdccb;color:#2b2320}
+.addw{background:#fbeee0;border-radius:16px;padding:14px;margin-top:14px;display:grid;gap:10px}
+.addw .photo{display:flex;align-items:center;gap:10px}
+.addw .photo img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.status{font-size:14px;color:#8a7a70;min-height:20px;margin-top:8px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:10}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+(() => {
+'use strict';
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMOJIS = ['🎅','🤶','🦌','⛄','🎄','🌟','🍪','🧦','🔔','🐧','🦊','🐻','🐱','🐶','🦄','🐸','🐼','🐨','🍩','🎸','⚽','📚','🎮','🌵'];
+const randKey = (n = 20) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join(''); };
+
+/* ---------- Codificación de links (ofusca el contenido para que no se lea en la URL) ---------- */
+const b64u = bytes => { let s=''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb64u = str => { str = str.replace(/-/g,'+').replace(/_/g,'/'); while (str.length % 4) str += '='; return Uint8Array.from(atob(str), c => c.charCodeAt(0)); };
+function seedKey(seed){ let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return [h & 255, (h>>>8)&255, (h>>>16)&255, (h>>>24)&255]; }
+function encode(obj, seed){
+  const data = new TextEncoder().encode(JSON.stringify(obj));
+  const k = seedKey(seed);
+  const out = new Uint8Array(data.length + 4); out.set(k, 0);
+  data.forEach((b,i) => out[i+4] = b ^ k[i%4] ^ ((i*31+7) & 255));
+  return b64u(out);
+}
+function decode(tok){
+  const raw = unb64u(tok); const k = raw.slice(0,4);
+  const data = raw.slice(4).map((b,i) => b ^ k[i%4] ^ ((i*31+7) & 255));
+  return JSON.parse(new TextDecoder().decode(data));
+}
+
+function fmtDate(iso){
+  if (!iso) return '';
+  const [y,m,d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(y, m-1, d).toLocaleDateString('es-CL', {weekday:'long', day:'numeric', month:'long'});
+}
+function safeUrl(u){
+  u = String(u || '').trim(); if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; }
+}
+function shopName(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch (e) { return 'tienda'; } }
+
+/* ---------- Conexión con la Google Sheet ---------- */
+async function apiGet(api, ids){
+  const r = await fetch(api + '?read=' + encodeURIComponent(ids.join(',')));
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j.lists || {};
+}
+async function apiPost(api, body){
+  const r = await fetch(api, {method:'POST', body: JSON.stringify(body)});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j;
+}
+
+/* ---------- Tarjetas de deseos ---------- */
+function wishesHTML(items, editable){
+  return `<div class="wishes">` + items.map((it, i) => {
+    const url = safeUrl(it.u);
+    return `<div class="wish">
+      ${it.src ? `<img src="${esc(it.src)}" alt="" data-zoom>` : `<div class="noimg">🎁</div>`}
+      ${it.t ? `<div class="wt">${esc(it.t)}</div>` : `<div class="wt"></div>`}
+      ${url ? `<a class="btn shop" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🛒 ${esc(shopName(url))}</a>` : ''}
+      ${editable ? `<button class="x" data-del="${i}" title="Quitar">✕</button>` : ''}
+    </div>`;
+  }).join('') + `</div>`;
+}
+document.addEventListener('click', e => {
+  const img = e.target.closest('img[data-zoom]'); if (!img) return;
+  const lb = document.createElement('div'); lb.className = 'lightbox';
+  lb.innerHTML = `<img src="${esc(img.src)}" alt="">`;
+  lb.addEventListener('click', () => lb.remove());
+  document.body.appendChild(lb);
+});
+
+async function compressImage(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    let max = 560, q = .75, out = '';
+    for (let k = 0; k < 10; k++) {
+      const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      out = c.toDataURL('image/jpeg', q);
+      if (out.length < 46000) return out;
+      max = Math.round(max * .82); q = Math.max(.45, q - .06);
+    }
+    throw new Error('grande');
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- Enrutamiento ---------- */
+const hash = location.hash || '';
+if (hash.startsWith('#r=')) reveal(hash.slice(3)); else admin();
+window.addEventListener('hashchange', () => location.reload());
+
+/* =====================================================================
+   PÁGINA DEL PARTICIPANTE
+   ===================================================================== */
+function reveal(tok){
+  let d = null;
+  try { d = decode(tok); } catch (e) { d = null; }
+  document.body.classList.add('reveal');
+  document.title = '🎁 Tu amigo secreto';
+  if (!d || !d.r) {
+    app.innerHTML = `<main class="rv"><div style="font-size:64px">🤔</div><h1 class="xmas">Este link no funciona</h1>
+      <p class="sub">Puede que se haya copiado incompleto. Pídele al organizador que te lo mande de nuevo (y dile que los duendes se equivocaron).</p></main>`;
+    return;
+  }
+  const snow = document.createElement('div'); snow.className = 'snow';
+  for (let i = 0; i < 34; i++) {
+    const f = document.createElement('i'); f.textContent = Math.random() < .5 ? '❄' : '•';
+    f.style.left = (Math.random()*100) + 'vw';
+    f.style.fontSize = (8 + Math.random()*16) + 'px';
+    f.style.animationDuration = (7 + Math.random()*10) + 's';
+    f.style.animationDelay = (-Math.random()*15) + 's';
+    snow.appendChild(f);
+  }
+  document.body.prepend(snow);
+
+  const JOKES = [
+    'Prohibido regalar calcetines… a menos que estén en su carta 🧦',
+    'Recuerda: envolver el regalo en bolsa de supermercado NO cuenta como envoltorio 🛒',
+    'Si le regalas algo que ya tiene, el Grinch se entera 💚',
+    'El presupuesto es sagrado. Nadie quiere ser el del llavero 🔑',
+    'Los duendes estarán vigilando tu elección 🧝',
+    'Regalo reciclado del año pasado = carbón para ti este año ⚫',
+    'Tip pro: revisa su carta antes de ir al mall a última hora 🏃‍♂️'
+  ];
+  const TAPS = [
+    '👆 Toca el regalo para abrirlo',
+    '🎅 ¡Jo jo jo! ¿Seguro que nadie está mirando? Mira para atrás 👀',
+    '🦌 Rodolfo dice que le des un toque más…',
+    '✨ ¡Ahora sí!'
+  ];
+  const hasApi = !!d.a;
+  const facts = [];
+  if (d.b) facts.push(`<div><b>${esc(d.b)}</b><span>Presupuesto</span></div>`);
+  if (d.d) facts.push(`<div><b>${esc(fmtDate(d.d))}</b><span>Intercambio</span></div>`);
+
+  app.innerHTML = `
+  <main class="rv">
+    <p class="hi">Hola <b>${esc(d.g)}</b> 👋</p>
+    <h1 class="xmas">${esc(d.n || 'Amigo Secreto')}</h1>
+    <div id="closed">
+      <p class="sub">El Viejito Pascuero dejó a tu amigo secreto dentro de este regalo.</p>
+      <button class="gift" id="gift" aria-label="Abrir el regalo">
+        <span class="bow"></span><span class="lid"></span><span class="box"></span><span class="rb"></span>
+      </button>
+      <p class="tap" id="tap">${TAPS[0]}</p>
+    </div>
+    <div id="opened" hidden>
+      <div class="rcard result">
+        <p class="lbl">Te tocó regalarle a…</p>
+        <div class="big-emo">${esc(d.e || '🎁')}</div>
+        <p class="name">${esc(d.r)}</p>
+        <p class="joke">${esc(JOKES[(Math.random()*JOKES.length)|0])}</p>
+        ${facts.length ? `<div class="facts">${facts.join('')}</div>` : ''}
+        ${d.t ? `<div class="box2"><h3>💡 Pista del organizador</h3><p>${esc(d.t)}</p></div>` : ''}
+        ${d.m ? `<div class="box2"><h3>📣 Mensaje del organizador</h3><p>${esc(d.m)}</p></div>` : ''}
+        ${hasApi ? `<div class="sec"><h3>📜 Su carta al Viejito Pascuero <button class="btn sm ghost" id="refresh">🔄 Actualizar</button></h3>
+          <div id="theirList"><div class="wempty">Buscando su carta… 🔍</div></div></div>` : ''}
+      </div>
+      <p class="shh">🤫 Shhh… es un secreto. No compartas este link.</p>
+      <button class="btn ghost" id="hide">🙈 Esconder de nuevo</button>
+    </div>
+
+    ${hasApi ? `
+    <div class="rcard" style="margin-top:28px;text-align:left">
+      <h2 class="xmas">📝 Tu carta al Viejito Pascuero</h2>
+      <p class="lbl" style="margin-top:4px">Agrega lo que te gustaría recibir, con foto y link de dónde comprarlo. Tu amigo secreto la verá (pero tú no sabrás quién es 😏). Puedes editarla cuando quieras.</p>
+      <div id="myList"><div class="wempty">Cargando tu carta…</div></div>
+      <div class="addw">
+        <input type="text" id="wText" maxlength="200" placeholder="¿Qué te gustaría? Ej: Taza gigante de café ☕">
+        <input type="url" id="wUrl" maxlength="500" placeholder="Link de la tienda (opcional)">
+        <div class="photo">
+          <label class="btn sm ghost" style="cursor:pointer">📷 Agregar foto<input type="file" id="wImg" accept="image/*" hidden></label>
+          <span id="wPrev" style="font-size:14px;color:#8a7a70">Opcional</span>
+        </div>
+        <button class="btn primary" id="wAdd">➕ Agregar a mi carta</button>
+      </div>
+      <div class="status" id="wStatus"></div>
+    </div>` : ''}
+  </main>`;
+
+  // ---- Abrir el regalo (3 toques, con chistes) ----
+  const gift = document.getElementById('gift'), tap = document.getElementById('tap');
+  let taps = 0;
+  gift.addEventListener('click', () => {
+    if (gift.classList.contains('open')) return;
+    taps++;
+    if (taps < 3) {
+      tap.textContent = TAPS[taps];
+      gift.classList.remove('shake'); void gift.offsetWidth; gift.classList.add('shake');
+      return;
+    }
+    tap.textContent = TAPS[3];
+    gift.classList.remove('shake'); gift.classList.add('open');
+    setTimeout(() => {
+      document.getElementById('closed').hidden = true;
+      document.getElementById('opened').hidden = false;
+      confetti();
+      if (hasApi) loadTheirs();
+    }, 650);
+  });
+  document.getElementById('hide').addEventListener('click', () => {
+    document.getElementById('opened').hidden = true;
+    document.getElementById('closed').hidden = false;
+    gift.classList.remove('open'); taps = 0; tap.textContent = TAPS[0];
+    scrollTo({top:0, behavior:'smooth'});
+  });
+
+  if (!hasApi) return;
+
+  // ---- Carta de quien me tocó ----
+  async function loadTheirs(){
+    const el = document.getElementById('theirList');
+    try {
+      const lists = await apiGet(d.a, [d.rr]);
+      const items = (lists[d.rr] && lists[d.rr].items) || [];
+      el.innerHTML = items.length ? wishesHTML(items, false)
+        : `<div class="wempty">${esc(d.r)} todavía no escribe su carta 🙄<br>Vuelve a mirar en unos días: se actualiza sola.</div>`;
+    } catch (e) {
+      el.innerHTML = `<div class="wempty">No pude conectarme con el Polo Norte 🥶 Prueba con "Actualizar" en un rato.</div>`;
+    }
+  }
+  document.getElementById('refresh').addEventListener('click', loadTheirs);
+
+  // ---- Mi carta (editable) ----
+  let mine = [];
+  let pendingImg = '';
+  const myEl = document.getElementById('myList'), st = document.getElementById('wStatus');
+  const setStatus = (t, cls) => { st.textContent = t; st.className = 'status' + (cls ? ' ' + cls : ''); };
+  function renderMine(){
+    myEl.innerHTML = mine.length ? wishesHTML(mine, true)
+      : `<div class="wempty">Tu carta está vacía. ¡Pide algo antes de que te regalen otro par de calcetines! 🧦</div>`;
+  }
+  async function saveMine(){
+    setStatus('Enviando al Polo Norte… 🛷');
+    await apiPost(d.a, {op:'save', w:d.w, r:d.mr, items: mine.map(it => ({t:it.t, u:it.u, img:it.img || ''}))});
+    setStatus('✓ Guardado. Los duendes ya tienen tu carta.', 'ok');
+  }
+  (async () => {
+    try { const lists = await apiGet(d.a, [d.mr]); mine = (lists[d.mr] && lists[d.mr].items) || []; renderMine(); }
+    catch (e) { myEl.innerHTML = `<div class="wempty">No pude cargar tu carta 🥶 Recarga la página en un rato.</div>`; }
+  })();
+
+  myEl.addEventListener('click', async e => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    if (!confirm('¿Quitar este deseo de tu carta?')) return;
+    const backup = mine.slice();
+    mine.splice(+b.dataset.del, 1); renderMine();
+    try { await saveMine(); } catch (err) { mine = backup; renderMine(); setStatus('No se pudo guardar. Intenta de nuevo.', 'bad'); }
+  });
+  document.getElementById('wImg').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const prev = document.getElementById('wPrev');
+    prev.textContent = 'Achicando la foto… 🪄';
+    try { pendingImg = await compressImage(f); prev.innerHTML = `<img src="${pendingImg}" alt=""> <span>Foto lista</span>`; }
+    catch (err) { pendingImg = ''; prev.textContent = 'No pude leer esa foto. Prueba con otra (JPG o PNG).'; }
+  });
+  document.getElementById('wAdd').addEventListener('click', async () => {
+    const t = document.getElementById('wText').value.trim();
+    const u = document.getElementById('wUrl').value.trim();
+    if (!t && !pendingImg) return toast('Escribe qué te gustaría o agrega una foto');
+    if (u && !safeUrl(u)) return toast('Ese link no parece válido');
+    if (mine.length >= 20) return toast('Máximo 20 deseos. ¡Tampoco abuses! 😅');
+    const btn = document.getElementById('wAdd'); btn.disabled = true;
+    try {
+      const item = {t, u: u ? safeUrl(u) : ''};
+      if (pendingImg) {
+        setStatus('Subiendo la foto… 📸');
+        const r = await apiPost(d.a, {op:'img', w:d.w, r:d.mr, data: pendingImg});
+        item.img = r.id; item.src = pendingImg;
+      }
+      mine.push(item); renderMine();
+      await saveMine();
+      document.getElementById('wText').value = ''; document.getElementById('wUrl').value = '';
+      pendingImg = ''; document.getElementById('wPrev').textContent = 'Opcional';
+      confetti(60);
+    } catch (err) {
+      setStatus('No se pudo guardar 🥶 Revisa tu conexión e intenta de nuevo.', 'bad');
+      try { const lists = await apiGet(d.a, [d.mr]); mine = (lists[d.mr] && lists[d.mr].items) || []; renderMine(); } catch (e2) {}
+    } finally { btn.disabled = false; }
+  });
+}
+
+function confetti(n = 170){
+  const cv = document.getElementById('confetti'), ctx = cv.getContext('2d');
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const colors = ['#e7a93b','#ffffff','#37b56d','#ff6b6b','#ffd166','#7fd1ff'];
+  const ps = Array.from({length:n}, () => ({
+    x: W/2 + (Math.random()-.5)*80, y: H*0.42,
+    vx: (Math.random()-.5)*16, vy: -Math.random()*17 - 5,
+    s: 5 + Math.random()*7, r: Math.random()*6, vr: (Math.random()-.5)*.35,
+    c: colors[(Math.random()*colors.length)|0]
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    ctx.clearRect(0,0,W,H);
+    ps.forEach(p => {
+      p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); ctx.restore();
+    });
+    if (t - t0 < 4500) requestAnimationFrame(frame); else ctx.clearRect(0,0,W,H);
+  })(t0);
+}
+
+/* =====================================================================
+   PANEL DEL ORGANIZADOR
+   ===================================================================== */
+function admin(){
+  const KEY = 'amigoSecreto.v1';
+  const DEFAULT_API = 'https://script.google.com/macros/s/AKfycbzPIKC0y9h6z5Ih33qFpzGeNvk8YvUOKKlwD_D4ROnu9mwboqJhNCkyhlQc2dNzp_07/exec';
+  const blank = () => ({group:'Amigo Secreto 2026', budget:'', date:'', msg:'', api:DEFAULT_API, people:[], excl:[], assign:null, sent:{}});
+  let S;
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S || !Array.isArray(S.people)) S = blank();
+  S = Object.assign(blank(), S);
+  if (!S.api) S.api = DEFAULT_API;
+  S.people.forEach(p => { if (!p.wk) p.wk = randKey(); if (!p.rid) p.rid = randKey(); });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  save();
+  const uid = () => randKey(8);
+  const byId = id => S.people.find(p => p.id === id);
+  const revealed = new Set(), openLists = new Set();
+  let showAll = false, lists = null;
+
+  const isFile = location.protocol === 'file:';
+
+  app.innerHTML = `
+  <div class="wrap">
+    <header class="top">
+      <div class="logo">🎅</div>
+      <div><h1 class="xmas">Central del Viejito Pascuero</h1><p>Panel del organizador del amigo secreto. Todo se guarda solo en este navegador.</p></div>
+    </header>
+    ${isFile ? `<div class="banner">⚠️ Estás abriendo el archivo directo desde tu computador. Puedes probar todo, pero <b>los links solo funcionarán cuando la página esté publicada en internet</b>. Publícala primero y haz el sorteo desde esa dirección.</div>` : ''}
+
+    <section class="card">
+      <h2><span class="step">0</span> Conectar las cartas al Viejito Pascuero</h2>
+      <p class="hint">Para que cada persona pueda armar su lista de deseos con fotos y links, conecta una Google Sheet (gratis). Hazlo <b>antes</b> de enviar los links.</p>
+      <div class="row">
+        <input type="url" id="api" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:220px">
+        <button class="btn" id="testApi">🔌 Probar conexión</button>
+      </div>
+      <div class="status" id="apiStatus" style="margin-top:8px"></div>
+      <details class="help">
+        <summary>¿Cómo consigo esa URL? (5 minutos, una sola vez)</summary>
+        <ol>
+          <li>Entra a <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> (crea una Google Sheet nueva) y ponle de nombre "Amigo Secreto".</li>
+          <li>Menú <b>Extensiones → Apps Script</b>. Borra lo que aparece y pega todo el contenido del archivo <code>apps-script.gs</code>. Guarda 💾.</li>
+          <li>Botón azul <b>Implementar → Nueva implementación</b> → engranaje ⚙ → <b>Aplicación web</b>. Ejecutar como: <b>Yo</b>. Quién tiene acceso: <b>Cualquier persona</b>.</li>
+          <li>Presiona <b>Implementar</b> y autoriza con tu cuenta. Si dice "Google no verificó esta app": <b>Configuración avanzada → Ir a … (no seguro)</b>. Es normal: el script es tuyo.</li>
+          <li>Copia la <b>URL de la aplicación web</b> (termina en <code>/exec</code>) y pégala arriba.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">1</span> El evento</h2>
+      <p class="hint">Esto aparece en la tarjeta que ve cada participante.</p>
+      <div class="grid">
+        <label class="f">Nombre del grupo<input type="text" data-k="group" placeholder="Ej: Amigo Secreto Familia 2026"></label>
+        <label class="f">Presupuesto<input type="text" data-k="budget" placeholder="Ej: $20.000"></label>
+        <label class="f">Fecha del intercambio<input type="date" data-k="date"></label>
+      </div>
+      <label class="f" style="margin-top:12px">Mensaje para todos (opcional)<textarea data-k="msg" rows="2" placeholder="Ej: ¡Nos juntamos el 24 en la casa de la Tía Carmen a las 20:00! Regalo envuelto o no hay pan de pascua 🎀"></textarea></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Participantes <span id="count" style="color:var(--muted);font-weight:400;font-size:16px"></span></h2>
+      <p class="hint">Toca el emoji para cambiarlo. La "pista" es opcional: un dato tuyo sobre la persona (talla, alergias, etc.) que verá quien le regale.</p>
+      <div id="people"></div>
+      <button class="btn" id="add">➕ Agregar participante</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">3</span> Exclusiones <span style="color:var(--muted);font-weight:400;font-size:16px">(opcional)</span></h2>
+      <p class="hint">Personas que no deben tocarse entre sí (por ejemplo, parejas).</p>
+      <div class="row">
+        <select id="exA" style="flex:1;min-width:140px"></select>
+        <span>✕</span>
+        <select id="exB" style="flex:1;min-width:140px"></select>
+        <button class="btn" id="addEx">Agregar</button>
+      </div>
+      <div class="chips" id="exList"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">4</span> Sorteo y envío</h2>
+      <p class="hint">Nadie se saca a sí mismo y se evita que dos personas se regalen mutuamente. Los resultados quedan <b>ocultos</b> hasta que tú quieras verlos.</p>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn primary big" id="draw">🎲 Sortear</button>
+        <button class="btn ghost" id="toggleAll" hidden>👁 Mostrar todos</button>
+      </div>
+      <div id="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>💾 Respaldo</h2>
+      <p class="hint">Descarga un respaldo por si cambias de navegador o borras el historial. También sirve para pasar el sorteo a otro computador.</p>
+      <div class="row">
+        <button class="btn" id="export">⬇️ Descargar respaldo</button>
+        <label class="btn" style="cursor:pointer">⬆️ Cargar respaldo<input type="file" id="import" accept=".json,application/json" hidden></label>
+        <button class="btn ghost" id="reset">🗑 Empezar de cero</button>
+      </div>
+    </section>
+
+    <p class="foot">Hecho por los duendes 🧝 · Sin registros, sin cuentas, sin costo</p>
+  </div>`;
+
+  // ---- Conexión ----
+  const apiEl = document.getElementById('api'), apiSt = document.getElementById('apiStatus');
+  apiEl.value = S.api || '';
+  apiEl.addEventListener('input', () => {
+    S.api = apiEl.value.trim(); save(); lists = null;
+    if (S.assign) apiSt.innerHTML = '<span class="bad">Cambiaste la conexión: vuelve a enviar los links para que la incluyan.</span>';
+  });
+  document.getElementById('testApi').addEventListener('click', async () => {
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(S.api)) { apiSt.innerHTML = '<span class="bad">La URL debe empezar con https://script.google.com/…</span>'; return; }
+    apiSt.textContent = 'Llamando al Polo Norte… ☎️';
+    try { await apiGet(S.api, ['prueba']); apiSt.innerHTML = '<span class="ok">✓ ¡Conectado! Las cartas funcionarán.</span>'; loadLists(); }
+    catch (e) { apiSt.innerHTML = '<span class="bad">No pude conectar. Revisa que la implementación diga "Cualquier persona" y que copiaste la URL que termina en /exec.</span>'; }
+  });
+
+  // ---- Campos del evento ----
+  app.querySelectorAll('[data-k]').forEach(el => {
+    el.value = S[el.dataset.k] || '';
+    el.addEventListener('input', () => { S[el.dataset.k] = el.value; save(); });
+  });
+
+  // ---- Participantes ----
+  const peopleEl = document.getElementById('people');
+  function renderPeople(){
+    document.getElementById('count').textContent = S.people.length ? `(${S.people.length})` : '';
+    if (!S.people.length) { peopleEl.innerHTML = `<div class="empty">Aún no hay participantes. ¡Agrega al menos 3!</div>`; return; }
+    peopleEl.innerHTML = S.people.map(p => `
+      <div class="person" data-id="${p.id}">
+        <button class="btn ghost emo" data-act="emoji" title="Cambiar emoji">${esc(p.emoji)}</button>
+        <input class="nm" type="text" data-f="name" value="${esc(p.name)}" placeholder="Nombre">
+        <input class="ph" type="tel" data-f="phone" value="${esc(p.phone)}" placeholder="WhatsApp (ej: 9 1234 5678)">
+        <input class="em" type="email" data-f="email" value="${esc(p.email)}" placeholder="Correo (opcional)">
+        <button class="del" data-act="del" title="Quitar">✕</button>
+        <textarea class="gustos" data-f="likes" rows="1" placeholder="Pista opcional: talla M, odia el chocolate, fan de Star Wars…">${esc(p.likes)}</textarea>
+      </div>`).join('');
+  }
+  peopleEl.addEventListener('input', e => {
+    const row = e.target.closest('.person'); const f = e.target.dataset.f;
+    if (!row || !f) return;
+    byId(row.dataset.id)[f] = e.target.value; save();
+    if (f === 'name') { renderExcl(); renderResults(); }
+  });
+  peopleEl.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]'); if (!btn) return;
+    const row = btn.closest('.person'); const p = byId(row.dataset.id);
+    if (btn.dataset.act === 'emoji') {
+      p.emoji = EMOJIS[(EMOJIS.indexOf(p.emoji) + 1) % EMOJIS.length];
+      btn.textContent = p.emoji; save(); renderExcl(); renderResults();
+    } else if (btn.dataset.act === 'del') {
+      if (S.assign && !confirm('Ya hiciste el sorteo. Si quitas a alguien se borrará el sorteo y habrá que reenviar los links. ¿Seguir?')) return;
+      S.people = S.people.filter(x => x.id !== p.id);
+      S.excl = S.excl.filter(([a,b]) => a !== p.id && b !== p.id);
+      clearDraw(); save(); renderAll();
+    }
+  });
+  document.getElementById('add').addEventListener('click', () => {
+    if (S.assign && !confirm('Ya hiciste el sorteo. Si agregas a alguien se borrará el sorteo y habrá que reenviar los links. ¿Seguir?')) return;
+    const used = new Set(S.people.map(p => p.emoji));
+    const emoji = EMOJIS.find(e => !used.has(e)) || EMOJIS[S.people.length % EMOJIS.length];
+    S.people.push({id: uid(), name:'', phone:'', email:'', likes:'', emoji, wk: randKey(), rid: randKey()});
+    clearDraw(); save(); renderAll();
+    const inputs = peopleEl.querySelectorAll('.nm'); inputs[inputs.length-1].focus();
+  });
+
+  // ---- Exclusiones ----
+  const label = p => `${p.emoji} ${p.name || 'Sin nombre'}`;
+  function renderExcl(){
+    const opts = S.people.map(p => `<option value="${p.id}">${esc(label(p))}</option>`).join('');
+    const a = document.getElementById('exA'), b = document.getElementById('exB');
+    const va = a.value, vb = b.value;
+    a.innerHTML = `<option value="">Persona…</option>` + opts;
+    b.innerHTML = `<option value="">Persona…</option>` + opts;
+    a.value = byId(va) ? va : ''; b.value = byId(vb) ? vb : '';
+    document.getElementById('exList').innerHTML = S.excl.map(([x,y], i) =>
+      `<span class="chip">${esc(label(byId(x)))} ✕ ${esc(label(byId(y)))}<button data-i="${i}" title="Quitar">✕</button></span>`).join('');
+  }
+  document.getElementById('addEx').addEventListener('click', () => {
+    const a = document.getElementById('exA').value, b = document.getElementById('exB').value;
+    if (!a || !b) return toast('Elige dos personas');
+    if (a === b) return toast('Elige dos personas distintas');
+    if (S.excl.some(([x,y]) => (x===a&&y===b)||(x===b&&y===a))) return toast('Esa exclusión ya existe');
+    S.excl.push([a,b]);
+    if (S.assign) { clearDraw(); toast('Cambiaste las reglas: vuelve a sortear'); }
+    save(); renderExcl(); renderResults();
+  });
+  document.getElementById('exList').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-i]'); if (!btn) return;
+    S.excl.splice(+btn.dataset.i, 1); save(); renderExcl();
+  });
+
+  // ---- Sorteo ----
+  function rnd(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+  function shuffle(arr){ for (let i = arr.length-1; i > 0; i--) { const j = rnd(i+1); [arr[i],arr[j]] = [arr[j],arr[i]]; } return arr; }
+  function doDraw(){
+    const ids = S.people.map(p => p.id);
+    const bad = new Set(S.excl.flatMap(([a,b]) => [a+'>'+b, b+'>'+a]));
+    for (const avoidMutual of [true, false]) {
+      for (let t = 0; t < 20000; t++) {
+        const sh = shuffle(ids.slice()); const m = {}; let ok = true;
+        for (let i = 0; i < ids.length; i++) {
+          if (ids[i] === sh[i] || bad.has(ids[i]+'>'+sh[i])) { ok = false; break; }
+          m[ids[i]] = sh[i];
+        }
+        if (ok && avoidMutual && ids.length > 3 && ids.some(g => m[m[g]] === g)) ok = false;
+        if (ok) return m;
+      }
+    }
+    return null;
+  }
+  function clearDraw(){ S.assign = null; S.sent = {}; revealed.clear(); showAll = false; }
+  document.getElementById('draw').addEventListener('click', () => {
+    if (S.people.length < 3) return toast('Necesitas al menos 3 participantes');
+    if (S.people.some(p => !p.name.trim())) return toast('Hay participantes sin nombre');
+    const names = S.people.map(p => p.name.trim().toLowerCase());
+    if (new Set(names).size !== names.length) return toast('Hay nombres repetidos: agrega un apellido o inicial');
+    if (!S.api && !confirm('No conectaste las cartas al Viejito Pascuero (paso 0), así que nadie podrá armar su lista de deseos. ¿Sortear igual?')) return;
+    if (S.assign && !confirm('Ya existe un sorteo. Si sorteas de nuevo, los links anteriores quedarán obsoletos y tendrás que reenviarlos. ¿Sortear de nuevo?')) return;
+    const m = doDraw();
+    if (!m) return toast('Con estas exclusiones no hay combinación posible. Quita alguna.');
+    clearDraw(); S.assign = m; save(); renderResults(); confetti(); toast('¡Sorteo listo! 🎉 Ahora envía los links');
+  });
+
+  // ---- Links y mensajes ----
+  const base = location.href.split('#')[0];
+  function linkFor(p){
+    const r = byId(S.assign[p.id]);
+    return base + '#r=' + encode({
+      g:p.name.trim(), r:r.name.trim(), e:r.emoji, t:(r.likes||'').trim(),
+      n:(S.group||'').trim(), b:(S.budget||'').trim(), d:S.date||'', m:(S.msg||'').trim(),
+      a:S.api || '', w:p.wk, mr:p.rid, rr:r.rid
+    }, p.id + r.id);
+  }
+  function waNumber(raw){
+    let d = String(raw||'').replace(/\D/g,'');
+    if (d.length === 9 && d[0] === '9') d = '56' + d;   // celular chileno sin código de país
+    if (d.length === 8) d = '569' + d;
+    return d;
+  }
+  function message(p){
+    const g = (S.group||'Amigo Secreto').trim();
+    return `🎅 ¡Jo jo jo, ${p.name.trim()}! Ya se hizo el sorteo de "${g}" 🎁\n\n` +
+      `En este link descubres a quién le tienes que regalar` + (S.api ? ` y puedes escribir tu carta al Viejito Pascuero (con fotos y links de lo que quieres) para que tu amigo secreto le apunte 🎯` : '') +
+      `:\n${linkFor(p)}\n\n🤫 Es solo para ti, ¡no lo compartas!`;
+  }
+
+  // ---- Listas (vista del admin) ----
+  async function loadLists(){
+    if (!S.api || !S.people.length) return;
+    try { lists = await apiGet(S.api, S.people.map(p => p.rid)); renderResults(); } catch (e) { /* sin conexión: se ignora */ }
+  }
+
+  // ---- Resultados ----
+  const resEl = document.getElementById('results');
+  function renderResults(){
+    const tog = document.getElementById('toggleAll');
+    if (!S.assign) { resEl.innerHTML = ''; tog.hidden = true; return; }
+    tog.hidden = false; tog.textContent = showAll ? '🙈 Ocultar todos' : '👁 Mostrar todos';
+    const sentN = S.people.filter(p => S.sent[p.id]).length;
+    resEl.innerHTML = `<p class="hint" style="margin-top:10px">Enviados: <span class="ok">${sentN} de ${S.people.length}</span>` +
+      (S.api ? ` · <button class="btn sm ghost" id="reloadLists">🔄 Ver quién ha escrito su carta</button>` : '') + `</p>` +
+      S.people.map(p => {
+        const r = byId(S.assign[p.id]); const vis = showAll || revealed.has(p.id);
+        const myItems = lists && lists[p.rid] ? lists[p.rid].items : null;
+        const wc = !S.api ? '' : !lists ? '' : `<button class="wc" data-act="list" title="Ver su carta">📜 ${myItems ? myItems.length : 0} deseo${myItems && myItems.length === 1 ? '' : 's'}</button>`;
+        return `<div class="res" data-id="${p.id}">
+          <div>
+            <div class="who">${esc(p.emoji)} ${esc(p.name)} ${wc}</div>
+            <div class="to">le regala a: ${vis ? `<b>${esc(r.emoji)} ${esc(r.name)}</b>` : `<span class="secret">🎁 ••••••</span>`}
+              <button data-act="peek" title="${vis ? 'Ocultar' : 'Ver'}">${vis ? '🙈' : '👁'}</button></div>
+          </div>
+          <div class="acts">
+            <button class="btn sm green" data-act="wa">WhatsApp</button>
+            <button class="btn sm" data-act="mail">Correo</button>
+            <button class="btn sm" data-act="copy">Copiar link</button>
+            <label class="sent"><input type="checkbox" data-act="sent" ${S.sent[p.id] ? 'checked' : ''}> enviado</label>
+          </div>
+          ${openLists.has(p.id) ? `<div class="mini">${myItems && myItems.length ? wishesHTML(myItems, false) : `<div class="wempty">${esc(p.name)} aún no escribe su carta.</div>`}</div>` : ''}
+        </div>`;
+      }).join('');
+  }
+  document.getElementById('toggleAll').addEventListener('click', () => { showAll = !showAll; if (!showAll) revealed.clear(); renderResults(); });
+  resEl.addEventListener('click', async e => {
+    if (e.target.closest('#reloadLists')) { await loadLists(); toast('Cartas actualizadas 📜'); return; }
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const p = byId(el.closest('.res').dataset.id); const act = el.dataset.act;
+    if (act === 'peek') {
+      if (showAll) { showAll = false; S.people.forEach(x => revealed.add(x.id)); }
+      revealed.has(p.id) ? revealed.delete(p.id) : revealed.add(p.id); renderResults(); return;
+    }
+    if (act === 'list') { openLists.has(p.id) ? openLists.delete(p.id) : openLists.add(p.id); renderResults(); return; }
+    if (act === 'sent') { S.sent[p.id] = el.checked; save(); renderResults(); return; }
+    if (act === 'wa') {
+      window.open(`https://wa.me/${waNumber(p.phone)}?text=${encodeURIComponent(message(p))}`, '_blank', 'noopener');
+      markSent(p);
+    } else if (act === 'mail') {
+      const subj = `🎁 Tu amigo secreto — ${(S.group||'Amigo Secreto').trim()}`;
+      location.href = `mailto:${encodeURIComponent(p.email||'')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(message(p))}`;
+      markSent(p);
+    } else if (act === 'copy') {
+      try { await navigator.clipboard.writeText(linkFor(p)); toast('Link copiado 📋'); }
+      catch (err) { prompt('Copia este link:', linkFor(p)); }
+    }
+  });
+  function markSent(p){ if (!S.sent[p.id]) { S.sent[p.id] = true; save(); setTimeout(renderResults, 300); } }
+
+  // ---- Respaldo ----
+  document.getElementById('export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `respaldo-amigo-secreto-${new Date().toISOString().slice(0,10)}.json`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.getElementById('import').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!Array.isArray(d.people)) throw new Error('formato');
+      if (S.people.length && !confirm('Esto reemplazará los datos actuales. ¿Seguir?')) return;
+      S = Object.assign(blank(), d); save(); location.reload();
+    } catch (err) { toast('Ese archivo no es un respaldo válido'); }
+    e.target.value = '';
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('¿Borrar todos los participantes y el sorteo? Esto no se puede deshacer (salvo que tengas un respaldo).')) return;
+    S = blank(); save(); location.reload();
+  });
+
+  function renderAll(){ renderPeople(); renderExcl(); renderResults(); }
+  renderAll();
+  loadLists();
+}
+
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+})();
+</script>
+</body>
+</html>
