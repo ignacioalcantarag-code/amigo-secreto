@@ -89,7 +89,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.92em}
 .foot{color:var(--muted);font-size:14px;text-align:center;margin-top:28px}
 
 /* ---------- LISTA DE DESEOS (compartido) ---------- */
-.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:12px}
 .wish{background:#fff;color:#2b2320;border:1px solid #ecdccb;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;text-align:left}
 .wish img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fbeee0;cursor:zoom-in}
 .wish .noimg{aspect-ratio:1/1;display:grid;place-items:center;font-size:46px;background:#fbeee0}
@@ -689,7 +689,7 @@ function admin(){
     if (S.assign && !confirm('Ya existe un sorteo. Si sorteas de nuevo, los links anteriores quedarán obsoletos y tendrás que reenviarlos. ¿Sortear de nuevo?')) return;
     const m = doDraw();
     if (!m) return toast('Con estas exclusiones no hay combinación posible. Quita alguna.');
-    clearDraw(); S.assign = m; save(); renderResults(); confetti(); toast('¡Sorteo listo! 🎉 Ahora envía los links');
+    clearDraw(); S.assign = m; save(); renderResults(); confetti(); toast('¡Sorteo listo! 🎉 Ahora envía los links'); registerNotify(false);
   });
 
   // ---- Links y mensajes ----
@@ -699,7 +699,7 @@ function admin(){
     return base + '#r=' + encode({
       g:p.name.trim(), r:r.name.trim(), e:r.emoji, t:(r.likes||'').trim(),
       n:(S.group||'').trim(), b:(S.budget||'').trim(), d:S.date||'', m:(S.msg||'').trim(),
-      a:S.api || '', w:p.wk, mr:p.rid, rr:r.rid
+      a:S.api || '', w:p.wk, mr:p.rid, rr:r.rid, gk:S.galleryKey || ''
     }, p.id + r.id);
   }
   function waNumber(raw){
@@ -721,6 +721,12 @@ function admin(){
     try { lists = await apiGet(S.api, S.people.map(p => p.rid)); renderResults(); } catch (e) { /* sin conexión: se ignora */ }
   }
 
+  async function registerNotify(manual){
+    if (!S.api || !S.adminKey || !S.assign) return;
+    const map = S.people.filter(p => (p.email||'').trim()).map(p => ({r: byId(S.assign[p.id]).rid, email: p.email.trim(), link: linkFor(p)}));
+    try { const j = await apiPost(S.api, {op:'notify', k:S.adminKey, group:(S.group||'Amigo Secreto').trim(), map}); toast(`🔔 Avisos por correo activados (${j.n} personas)`); }
+    catch (e) { toast(manual ? 'No pude activar los avisos por correo 🥶' : 'Sorteo listo, pero no pude activar los avisos por correo 🥶'); }
+  }
   // ---- Resultados ----
   const resEl = document.getElementById('results');
   function renderResults(){
@@ -729,7 +735,7 @@ function admin(){
     tog.hidden = false; tog.textContent = showAll ? '🙈 Ocultar todos' : '👁 Mostrar todos';
     const sentN = S.people.filter(p => S.sent[p.id]).length;
     resEl.innerHTML = `<p class="hint" style="margin-top:10px">Enviados: <span class="ok">${sentN} de ${S.people.length}</span>` +
-      (S.api ? ` · <button class="btn sm ghost" id="reloadLists">🔄 Ver quién ha escrito su carta</button>` : '') + `</p>` +
+      (S.api ? ` · <button class="btn sm ghost" id="reloadLists">🔄 Ver quién ha escrito su carta</button>` : '') + (S.api && S.adminKey ? ` · <button class="btn sm ghost" id="notifyBtn">🔔 Reactivar avisos por correo</button>` : '') + `</p>` +
       S.people.map(p => {
         const r = byId(S.assign[p.id]); const vis = showAll || revealed.has(p.id);
         const myItems = lists && lists[p.rid] ? lists[p.rid].items : null;
@@ -753,6 +759,7 @@ function admin(){
   document.getElementById('toggleAll').addEventListener('click', () => { showAll = !showAll; if (!showAll) revealed.clear(); renderResults(); });
   resEl.addEventListener('click', async e => {
     if (e.target.closest('#reloadLists')) { await loadLists(); toast('Cartas actualizadas 📜'); return; }
+    if (e.target.closest('#notifyBtn')) { registerNotify(true); return; }
     const el = e.target.closest('[data-act]'); if (!el) return;
     const p = byId(el.closest('.res').dataset.id); const act = el.dataset.act;
     if (act === 'peek') {
@@ -808,5 +815,6 @@ function toast(msg){
 }
 })();
 </script>
+<script src="galeria.js"></script>
 </body>
 </html>
