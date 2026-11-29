@@ -213,6 +213,9 @@ let asking = null;        // id del regalo esperando confirmación
 let busy = false;
 const editing = new Set();
 const drafts = {};          // borradores del editor, por niño
+const bases = {};           // cómo estaba cada lista al abrir el editor
+const conflicts = {};       // listas que alguien más cambió mientras se editaban
+const firma = id => JSON.stringify(itemsOf(id).map(o => [String(o.id), String(o.t), String(o.d), String(o.u)]));
 
 /* ---------- utilidades ---------- */
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200); }
@@ -329,13 +332,19 @@ function editor(n){
       <button class="del" data-del="${id}" data-i="${i}" aria-label="Quitar este regalo">✕ Quitar</button>
       ${r.por ? `<span class="res-note">Reservado por ${esc(r.por)}. La reserva se mantiene aunque cambies el texto; si lo quitas, se pierde.</span>` : ''}
     </div>`).join('');
+  const cf = conflicts[n.id] ? `<p class="hint" style="color:var(--red)"><b>Ojo:</b> alguien más cambió esta lista mientras editabas. Lo que está guardado ahora es: ${esc(conflicts[n.id].join(', ') || '(lista vacía)')}. Revisa que no falte nada y toca Guardar de nuevo.</p>` : '';
   return `<div class="edit">
+    ${cf}
     ${rows || `<p class="hint">Todavía no hay regalos. Agrega el primero.</p>`}
     <div class="row"><button class="btn sm ghost" data-add="${id}">+ Agregar regalo</button></div>
     <div class="row"><button class="btn sm go" data-save="${id}">Guardar cambios</button>
     <button class="btn sm ghost" data-cancel="${id}">Cancelar</button></div></div>`;
 }
-function startEdit(id){
+async function startEdit(id){
+  if (busy) return; busy = true; toast('Abriendo la lista más reciente…');
+  try { const j = await load(false); j.fotos = data.fotos; data = j; } catch (e) {}
+  busy = false;
+  bases[id] = firma(id); delete conflicts[id];
   drafts[id] = itemsOf(id).map(o => ({id: o.id, t: o.t, d: o.d, u: o.u, por: o.por}));
   if (!drafts[id].length) drafts[id].push({id: '', t: '', d: '', u: '', por: ''});
   editing.add(id); render();
@@ -368,12 +377,14 @@ async function saveList(id){
   const rows = (drafts[id] || []).map(r => ({id: r.id, t: r.t.trim(), d: r.d.trim(), u: r.u.trim()})).filter(r => r.t);
   const bad = rows.find(r => r.u && !/^https:\/\//i.test(r.u));
   if (bad) { toast('El link de "' + bad.t + '" debe empezar con https://'); return; }
-  const items = [];
-  data.ninos.forEach(n => { if (n.id === id) items.push(...rows.map(r => Object.assign({nino: id}, r))); else items.push(...itemsOf(n.id).map(o => ({id: o.id, nino: o.nino, t: o.t, d: o.d, u: o.u}))); });
   busy = true; toast('Guardando…');
   try {
-    const j = await post({op: 'regalosLista', items});
-    if (j.ok) { data.items = j.items; editing.delete(id); delete drafts[id]; toast('Cambios guardados'); }
+    const j = await post({op: 'regalosNino', nino: id, items: rows, base: bases[id]});
+    if (j.ok) { data.items = j.items; editing.delete(id); delete drafts[id]; delete conflicts[id]; toast('Cambios guardados'); }
+    else if (j.error === 'cambio') {
+      data.items = j.items; bases[id] = firma(id); conflicts[id] = itemsOf(id).map(o => o.t);
+      toast('Alguien más cambió esta lista. Revisa y vuelve a guardar.');
+    }
     else toast('No se pudo guardar. Intenta de nuevo.');
   } catch (e) { toast('Sin conexión. Intenta de nuevo.'); }
   busy = false; render();
@@ -453,6 +464,7 @@ function demoData(){
       {id: 'p1', nino: 'papi', t: 'Lentes de natación', d: 'Ejemplo', u: '', por: ''}]};
 }
 function demoPost(b){
+  if (b.op === 'regalosNino') { const otros = data.items.filter(o => o.nino !== b.nino); const nuevos = b.items.map((x, i) => Object.assign({por: ''}, (data.items.find(o => x.id && o.id === x.id) || {}), x, {nino: b.nino, id: x.id || 'n' + Date.now() + i})); data.items = otros.concat(nuevos); return {ok: true, items: data.items}; }
   if (b.op === 'regalosLista') { data.items = b.items.map((x, i) => Object.assign({por: ''}, (data.items.find(o => x.id && o.id === x.id) || {}), x, {id: x.id || 'n' + i})); return {ok: true, items: data.items}; }
   const it = data.items.find(x => x.id === b.id);
   if (b.op === 'reservar') { if (it.por) return {ok: false, error: 'tomado', por: it.por}; it.por = b.nombre; }
