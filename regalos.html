@@ -123,6 +123,11 @@ button{cursor:pointer}
 .edit .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .edit label.file{font-size:14px}
 
+.note{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin:0 auto 26px;max-width:620px;text-align:center;display:grid;gap:8px;position:relative}
+.note::before{content:"";position:absolute;inset:6px;border:1.5px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:15px;pointer-events:none}
+.note h2{margin:0;font-family:var(--f-xmas);font-size:clamp(26px,5.5vw,34px);color:var(--green);line-height:1.1;text-wrap:balance}
+.note p{margin:0;font-size:16px;color:var(--ink);text-wrap:pretty}
+.note .sig{font-family:var(--f-xmas);font-size:22px;color:var(--red);margin-top:4px}
 .foot{color:var(--muted);font-size:14px;text-align:center;margin-top:30px;display:grid;gap:4px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50;font-weight:500;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -152,6 +157,13 @@ button{cursor:pointer}
   </section>
 
   <nav class="kids" id="kids" aria-label="Niños"></nav>
+
+  <section class="note" id="note" hidden>
+    <h2>¡Gracias por querer ser parte de nuestra Navidad!</h2>
+    <p id="noteText"></p>
+    <p>No hace falta que sea algo de la lista: un abrazo, una llamada o un rato juntos también cuentan, y mucho.</p>
+    <span class="sig">Con todo nuestro cariño, Ignacio y María Jesús</span>
+  </section>
 
   <section class="me" id="me" hidden>
     <label for="myName">¿Quién eres?</label>
@@ -237,7 +249,8 @@ function render(){
   const ninos = data.ninos.filter(n => !n.bonus), bonus = data.ninos.filter(n => n.bonus);
   $('hNames').textContent = ninos.map(n => n.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1');
   $('state').hidden = true;
-  $('me').hidden = false; $('foot').hidden = false;
+  $('me').hidden = false; $('foot').hidden = false; $('note').hidden = false;
+  $('noteText').textContent = `Nos llena el corazón saber que ${$('hNames').textContent} tienen tanta gente que los quiere y se acuerda de ellos. Esta lista es solo una ayuda para que los regalos no se repitan; cualquier detalle, grande o chico, lo vamos a recibir con mucha alegría.`;
 
   $('kids').innerHTML = ninos.map((n, i) => {
     const its = itemsOf(n.id), free = its.filter(it => !it.por).length, src = photo(n.id);
@@ -266,7 +279,7 @@ function render(){
     const link = location.origin + location.pathname + '#k=' + encodeURIComponent(data.share || '');
     $('shareLink').value = link;
     const kids = ninos.map(n => n.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1');
-    $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(`🎄 Esta es la carta al Viejito Pascuero de ${kids}. Si quieres regalarles algo, elige un regalo y márcalo con tu nombre para que no se repita: ${link}`);
+    $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(`🎄 ¡Gracias por querer ser parte de nuestra Navidad! Aquí está la carta al Viejito Pascuero de ${kids}. Si quieres regalarles algo, elige un regalo y márcalo con tu nombre para que no se repita. Cualquier detalle lo recibimos con mucho cariño ❤️ ${link}`);
   }
 }
 
