@@ -231,7 +231,8 @@ const NO_COMER = ['Mariscos','Pescado','Cebolla cruda','Cilantro','Picante','May
 const PLATOS = [['asado','🥩','Asado'],['tallarines','🍝','Tallarines con salsa de tomate'],['completos','🌭','Completos'],['salmon','🐟','Salmón'],['legumbres','🫘','Legumbres (porotos, lentejas, garbanzos)'],['arroz','🍗','Arroz con pollo a la parrilla'],['hamburguesas','🍔','Hamburguesas']];
 const COCINA = ['🔥 Cocinilla a gas','🍖 Parrilla','🥘 Disco','🍲 Olla grande','🍳 Sartén grande','☕ Hervidor o tetera','🧊 Cooler','🙅 No llevamos nada para cocinar'];
 const ENSALADAS = ['Chilena (tomate y cebolla)','Lechuga','Papas mayo','Arroz primavera','Quínoa','Repollo con zanahoria','Betarraga','Porotos verdes','Choclo con palta','Fideos fríos','Cuscús','Caprese','Apio con palta','Pepino'];
-const BEBER = ['💧 Agua','🥤 Bebidas','🧃 Jugos','🍺 Cerveza','🍷 Vino tinto','🥂 Vino blanco','🍾 Espumante','🍸 Piscola','🍋 Pisco sour','🥃 Ron o whisky','☕ Café','🍵 Té o hierbas','🧉 Mate','🚫 Nada con alcohol'];
+const BEBER = ['💧 Agua','🥤 Bebidas','🧃 Jugos','🍺 Cerveza','🍷 Vino tinto','🥂 Vino blanco','🍾 Espumante','🍸 Piscola','🍋 Pisco sour','🥃 Ron o whisky','🧉 Mate','🚫 Nada con alcohol'];
+const DESAYUNO = ['☕ Café de grano o filtrado','☕ Café instantáneo','🍵 Té','🌿 Agüita de hierbas','🥛 Leche','🍫 Leche con chocolate (Milo, Cola Cao)','🌱 Leche vegetal o sin lactosa','🧃 Jugo','🧉 Mate','🥣 Yogurt'];
 const SNACKS = [['comun','🛍️','Bolsa grande entre todos','Compramos un mix grande y cada niño va sacando.'],['propio','🎒','Cada familia lleva los suyos','Cada uno sabe lo que comen sus hijos.']];
 const normEns = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^ensalada (de |a la )?/, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -258,10 +259,10 @@ const Demo = (() => {
     resp:[
       {token:'ej1', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Familia Ejemplo', quien:'Pía', email:'pia@ejemplo.cl', tel:'', miembros:[{n:'Pía',t:'a'},{n:'Tomás',t:'a'},{n:'Flo',t:'n',e:'4'},{n:'Benja',t:'n',e:'7'}],
         lleg:{dia:'2026-12-31',comida:'once'}, sal:{dia:'2027-01-02',comida:'almuerzo'}, sinRestr:false, restr:[{q:'Flo',tipos:['Sin lactosa'],det:'Puede comer queso de cabra'}],
-        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
+        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', desayuno:['☕ Café de grano o filtrado','🍫 Leche con chocolate (Milo, Cola Cao)'], desayunoOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
       {token:'ej2', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Los Ejemplares', quien:'Nico', email:'nico@ejemplo.cl', tel:'', miembros:[{n:'Nico',t:'a'},{n:'Cami',t:'a'},{n:'Agus',t:'n',e:'2'}],
         lleg:{dia:'2026-12-31',comida:'cena'}, sal:{dia:'2027-01-03',comida:'desayuno'}, sinRestr:false, restr:[{q:'Toda la familia',tipos:['Vegetariano'],det:''}],
-        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','legumbres','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
+        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','legumbres','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', desayuno:['🍵 Té','🌱 Leche vegetal o sin lactosa'], desayunoOtro:'Leche de avena', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
     ], inv:[], fotos:[]};
   const persist = () => localStorage.setItem(K, JSON.stringify(db));
   const id = () => Math.random().toString(36).slice(2, 12);
@@ -356,7 +357,7 @@ if (DEMO) $('#demoBar').hidden = false;
 })();
 
 /* ================================================================ FORMULARIO */
-function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], platos:[], cocina:[], cocinaDet:'', ens:'', snack:'', beber:[], beberOtro:'', ano:'', coment:''}; }
+function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], platos:[], cocina:[], cocinaDet:'', ens:'', snack:'', beber:[], beberOtro:'', desayuno:[], desayunoOtro:'', ano:'', coment:''}; }
 function startForm(k, token, mine, cfg, fotos, pub){
   let D = mine ? Object.assign(emptyD(), JSON.parse(JSON.stringify(mine))) : emptyD();
   const dias = cfg.dias || [];
@@ -414,6 +415,11 @@ function startForm(k, token, mine, cfg, fotos, pub){
 
   <section class="sec s8" id="secBeb"><h2><span class="n">7</span>¿Qué te gustaría tomar? 🥤</h2>
     <p class="hint">Marca todo lo que te tinca, para comprar bebestibles a gusto de todos.</p>
+    <div class="sub-h">☕ Al desayuno</div>
+    <p class="hint">¿Qué te gusta tomar en la mañana?</p>
+    <div class="chips" id="desChips"></div>
+    <input type="text" data-f="desayunoOtro" maxlength="200" placeholder="Otra cosa (ej: café descafeinado, leche de almendras…)" style="margin-top:12px">
+    <div class="sub-h" style="margin-top:24px">🥂 En el día y en la noche</div>
     <div class="chips" id="bebChips"></div>
     <input type="text" data-f="beberOtro" maxlength="200" placeholder="Otra cosa (ej: cerveza sin alcohol, leche para los niños…)" style="margin-top:12px"></section>
 
@@ -582,6 +588,11 @@ function startForm(k, token, mine, cfg, fotos, pub){
   function renderBeb(){ $('#bebChips').innerHTML = BEBER.map(t => `<button class="chip" type="button" data-v="${esc(t)}" aria-pressed="${D.beber.includes(t)}">${esc(t)}</button>`).join(''); }
   $('#bebChips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const t = b.dataset.v, a = D.beber;
     a.includes(t) ? a.splice(a.indexOf(t), 1) : a.push(t); renderBeb(); });
+  if (!Array.isArray(D.desayuno)) D.desayuno = [];
+  function renderDes(){ $('#desChips').innerHTML = DESAYUNO.map(t => `<button class="chip" type="button" data-v="${esc(t)}" aria-pressed="${D.desayuno.includes(t)}">${esc(t)}</button>`).join(''); }
+  $('#desChips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const t = b.dataset.v, a = D.desayuno;
+    a.includes(t) ? a.splice(a.indexOf(t), 1) : a.push(t); renderDes(); });
+  renderDes();
 
   /* --- votación snacks --- */
   const votoBase = {comun: pub.snack.comun - (mine && mine.snack === 'comun' ? 1 : 0), propio: pub.snack.propio - (mine && mine.snack === 'propio' ? 1 : 0)};
@@ -665,6 +676,7 @@ function summaryHTML(d){
     ${row('🤤 Sí o sí', d.antojos.length ? d.antojos.map(esc).join(', ') : '—')}
     ${row('🙅 Prefiere que no', (d.noComer || []).length ? d.noComer.map(esc).join(', ') : '—')}
     ${row('🥗 Ensalada 31', esc(d.ens) || '—')}
+    ${row('☕ Al desayuno', esc((d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', ')) || '—')}
     ${row('🥤 Para tomar', esc((d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', ')) || '—')}
     ${row('🍳 Vota por', (d.platos || []).length ? d.platos.map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).map(esc).join(', ') : '—')}
     ${row('🔥 Para cocinar', esc((d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', ')) || '—')}
@@ -748,6 +760,11 @@ async function startAdmin(ak){
       <section class="sec s9"><h2>🍪 Votación snacks de los niños</h2>
         ${SNACKS.map(([kk, ic, t]) => { const fs = R.filter(d => d.snack === kk); return `<div class="li">${ic} <b>${t}</b> <span class="pill">${fs.length} voto${fs.length === 1 ? '' : 's'}</span><div class="meta">${fs.map(d => esc(d.fam)).join(', ')}</div></div>`; }).join('')}
         ${R.some(d => !d.snack) ? `<p class="hint" style="margin-top:8px">No votaron: ${R.filter(d => !d.snack).map(d => esc(d.fam)).join(', ')}</p>` : ''}</section>
+      <section class="sec s8"><h2>☕ Qué toman al desayuno</h2>
+        ${(() => { const c = {}; R.forEach(d => (d.desayuno || []).forEach(t => { (c[t] = c[t] || []).push(d.fam); }));
+          const items = Object.entries(c).sort((a, b) => b[1].length - a[1].length);
+          return (items.map(([t, fs]) => `<div class="li"><b>${esc(t)}</b> <span class="pill">${fs.length} ${fs.length === 1 ? 'familia' : 'familias'}</span><div class="meta">${fs.map(esc).join(', ')}</div></div>`).join('') || '<p class="hint">Sin respuestas todavía.</p>')
+            + R.filter(d => d.desayunoOtro).map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.desayunoOtro)}</div>`).join(''); })()}</section>
       <section class="sec s8"><h2>🥤 Qué quieren tomar</h2>
         ${(() => { const c = {}; R.forEach(d => (d.beber || []).forEach(t => { (c[t] = c[t] || []).push(d.fam); }));
           const items = Object.entries(c).sort((a, b) => b[1].length - a[1].length);
@@ -769,11 +786,11 @@ async function startAdmin(ak){
   }
   function csv(R){
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Para tomar','Vota por','Para cocinar','Snacks niños','Asado 31 (agregados)','Comentarios'];
+    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Desayuno','Para tomar','Vota por','Para cocinar','Snacks niños','Asado 31 (agregados)','Comentarios'];
     const rows = R.map(d => [d.fam, d.quien, d.email, d.tel, d.miembros.filter(m => m.t === 'a').length, d.miembros.filter(m => m.t === 'n').length,
       d.miembros.map(m => (m.n || '?') + (m.t === 'n' ? ` (niño${m.e ? ', ' + m.e : ''})` : '')).join(', '),
       d.lleg.dia, d.lleg.comida, d.sal.dia, d.sal.comida, d.restr.map(r => r.q + ': ' + r.tipos.concat(r.det ? [r.det] : []).join(', ')).join(' | ') || 'Ninguna',
-      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), (d.platos || []).map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).join(', '), (d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.ano, d.coment]);
+      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), (d.platos || []).map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).join(', '), (d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.ano, d.coment]);
     const txt = '﻿' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/csv'}));
     a.download = 'camping-ano-nuevo.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
