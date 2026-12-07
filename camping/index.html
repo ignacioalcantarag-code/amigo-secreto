@@ -69,6 +69,17 @@ button{cursor:pointer}
 .sec .hint{margin:0 0 14px;color:var(--muted);font-size:15px}
 .sec.bad{border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 20%,transparent)}
 .s7{--acc:#4f8a3a}.s8{--acc:var(--sky)}.s9{--acc:#b5651d}
+.asado31{position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:18px;padding:22px 18px 20px;
+  background:radial-gradient(120% 90% at 50% 120%,#f97316 0,#b91c1c 38%,#3b0d0c 78%,#1c0a08 100%);box-shadow:0 10px 30px rgba(185,28,28,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.asado31::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fbbf24 0 1.5px,transparent 2.5px) 0 0/34px 34px;opacity:.35;animation:sparks 4s linear infinite}
+@keyframes sparks{to{background-position:0 -136px}}
+.asado31 .emb{font-size:46px;line-height:1;display:flex;justify-content:center;gap:6px;position:relative}
+.asado31 .emb .fire{display:inline-block}
+.asado31 .emb .meat{font-size:58px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.asado31 .big{position:relative;font-family:var(--f-title);font-size:clamp(30px,7vw,44px);margin-top:8px;letter-spacing:.5px;
+  text-shadow:0 0 18px rgba(251,191,36,.8),0 3px 0 #7c2d12}
+.asado31 p{position:relative;margin:8px auto 0;max-width:42ch;font-size:15px;opacity:.95}
+@media (prefers-reduced-motion:reduce){.asado31::before{animation:none}}
 .s10{--acc:#c2410c}.s11{--acc:#6b4f2a}
 .vote{display:grid;gap:10px}
 .vote.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -215,9 +226,9 @@ const API = 'https://script.google.com/macros/s/AKfycbxT1H_95U4-2njABHf570oPnDYf
 const COMIDAS = [['desayuno','☕','Desayuno'],['almuerzo','🍽️','Almuerzo'],['once','🫖','Once'],['cena','🌙','Cena']];
 const RESTR = ['Vegetariano','Vegano','Celíaco / sin gluten','Sin lactosa','Alergia a frutos secos','Alergia a mariscos','Sin cerdo','Sin picante','Diabetes / sin azúcar','Otra'];
 const ANTOJOS = ['Asado 🥩','Choripanes','Completos','Sopaipillas','Choclo','Sandía 🍉','Mote con huesillo','Malvaviscos en la fogata','Ceviche','Pan amasado','Helado','Huevos revueltos con tocino'];
-const IDEAS_31 = ['Asado a la parrilla 🥩','Cordero al palo','Curanto en olla','Discada','Salmón a la parrilla 🐟','Anticuchos y choripanes','Paila marina en olla','Brochetas de verduras 🌽'];
+const IDEAS_31 = ['Anticuchos y choripanes','Salmón a la parrilla 🐟','Brochetas de verduras 🌽'];
 const NO_COMER = ['Mariscos','Pescado','Cebolla cruda','Cilantro','Picante','Mayonesa','Aceitunas','Champiñones','Pimentón','Interiores (guatitas, hígado)','Cordero','Palta'];
-const PLATOS = [['asado','🥩','Asado'],['tallarines','🍝','Tallarines con salsa de tomate'],['completos','🌭','Completos'],['salmon','🐟','Salmón'],['legumbres','🫘','Legumbres (porotos, lentejas, garbanzos)'],['arroz','🍚','Arroz con pollo'],['hamburguesas','🍔','Hamburguesas'],['pollo','🍗','Pollo a la parrilla']];
+const PLATOS = [['asado','🥩','Asado'],['tallarines','🍝','Tallarines con salsa de tomate'],['completos','🌭','Completos'],['salmon','🐟','Salmón'],['legumbres','🫘','Legumbres (porotos, lentejas, garbanzos)'],['arroz','🍗','Arroz con pollo a la parrilla'],['hamburguesas','🍔','Hamburguesas']];
 const COCINA = ['🔥 Cocinilla a gas','🍖 Parrilla','🥘 Disco','🍲 Olla grande','🍳 Sartén grande','☕ Hervidor o tetera','🧊 Cooler','🙅 No llevamos nada para cocinar'];
 const ENSALADAS = ['Chilena (tomate y cebolla)','Lechuga','Papas mayo','Arroz primavera','Quínoa','Repollo con zanahoria','Betarraga','Porotos verdes','Choclo con palta','Fideos fríos','Cuscús','Caprese','Apio con palta','Pepino'];
 const BEBER = ['💧 Agua','🥤 Bebidas','🧃 Jugos','🍺 Cerveza','🍷 Vino tinto','🥂 Vino blanco','🍾 Espumante','🍸 Piscola','🍋 Pisco sour','🥃 Ron o whisky','☕ Café','🍵 Té o hierbas','🧉 Mate','🚫 Nada con alcohol'];
@@ -247,10 +258,10 @@ const Demo = (() => {
     resp:[
       {token:'ej1', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Familia Ejemplo', quien:'Pía', email:'pia@ejemplo.cl', tel:'', miembros:[{n:'Pía',t:'a'},{n:'Tomás',t:'a'},{n:'Flo',t:'n',e:'4'},{n:'Benja',t:'n',e:'7'}],
         lleg:{dia:'2026-12-31',comida:'once'}, sal:{dia:'2027-01-02',comida:'almuerzo'}, sinRestr:false, restr:[{q:'Flo',tipos:['Sin lactosa'],det:'Puede comer queso de cabra'}],
-        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', ano:'Cordero al palo con ensaladas y pebre', coment:''}},
+        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
       {token:'ej2', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Los Ejemplares', quien:'Nico', email:'nico@ejemplo.cl', tel:'', miembros:[{n:'Nico',t:'a'},{n:'Cami',t:'a'},{n:'Agus',t:'n',e:'2'}],
         lleg:{dia:'2026-12-31',comida:'cena'}, sal:{dia:'2027-01-03',comida:'desayuno'}, sinRestr:false, restr:[{q:'Toda la familia',tipos:['Vegetariano'],det:''}],
-        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','legumbres','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', ano:'Discada', coment:'Llevamos toldo grande'}}
+        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','legumbres','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
     ], inv:[], fotos:[]};
   const persist = () => localStorage.setItem(K, JSON.stringify(db));
   const id = () => Math.random().toString(36).slice(2, 12);
@@ -420,8 +431,14 @@ function startForm(k, token, mine, cfg, fotos, pub){
     <input type="text" data-f="cocinaDet" maxlength="200" placeholder="Detalle (ej: cocinilla de 2 platos con un balón de gas)" style="margin-top:12px"></section>
 
   <section class="sec s6" id="sec31"><h2><span class="n">11</span>La cena del 31 🎆</h2>
-    <p class="hint">¿Qué te gustaría comer la noche de Año Nuevo? Toda idea es bienvenida.</p>
-    <textarea data-f="ano" maxlength="600" rows="3" placeholder="Ej: Cordero al palo con ensaladas, y de postre…"></textarea>
+    <div class="asado31">
+      <div class="emb" aria-hidden="true"><span class="fire">🔥</span><span class="meat">🥩</span><span class="fire">🔥</span></div>
+      <div class="big">¡El 31 hay ASADO!</div>
+      <p>Confirmado y sin votación: sí o sí. Parrilla prendida, carbón al rojo y brindis a las 12 🥂</p>
+    </div>
+    <div class="sub-h" style="margin-top:20px">¿Qué más le sumamos al asado?</div>
+    <p class="hint">Agregados, entradas, postre… toda idea es bienvenida.</p>
+    <textarea data-f="ano" maxlength="600" rows="3" placeholder="Ej: Choripanes de entrada, harto pebre y de postre…"></textarea>
     <div class="chips" id="ideaSug" style="margin-top:10px"></div>
     <label class="f" style="margin-top:18px">Algo más que debamos saber (opcional)<textarea data-f="coment" maxlength="600" rows="2" placeholder="Ej: llevamos toldo, llegamos en 2 autos, la guagua duerme siesta…"></textarea></label></section>
 
@@ -652,7 +669,7 @@ function summaryHTML(d){
     ${row('🍳 Vota por', (d.platos || []).length ? d.platos.map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).map(esc).join(', ') : '—')}
     ${row('🔥 Para cocinar', esc((d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', ')) || '—')}
     ${row('🍪 Snacks niños', d.snack ? esc(SNACKS.find(x => x[0] === d.snack)[2]) : '—')}
-    ${row('🎆 Cena del 31', esc(d.ano) || '—')}
+    ${row('🔥 Asado del 31 +', esc(d.ano) || '—')}
     ${d.coment ? row('💬 Comentarios', esc(d.coment)) : ''}</dl>`;
 }
 function showDone(k, token, D, nuevo, cfg, fotos, pub){
@@ -743,7 +760,7 @@ async function startAdmin(ak){
         ${(() => { const c = {}; R.forEach(d => (d.noComer || []).forEach(t => { const kk = t.trim().toLowerCase(); (c[kk] = c[kk] || {t:t.trim(), f:[]}).f.push(d.fam); }));
           const items = Object.values(c).sort((a, b) => b.f.length - a.f.length);
           return items.map(a => `<div class="li"><b>${esc(a.t)}</b> <span class="pill">${a.f.length} ${a.f.length === 1 ? 'familia' : 'familias'}</span><div class="meta">${a.f.map(esc).join(', ')}</div></div>`).join('') || '<p class="hint">Nadie ha dicho nada todavía.</p>'; })()}</section>
-      <section class="sec s6"><h2>🎆 Ideas para la cena del 31</h2>
+      <section class="sec s6"><h2>🔥 Qué le sumamos al asado del 31</h2>
         ${R.filter(d => d.ano).map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.ano)}</div>`).join('') || '<p class="hint">Sin ideas todavía.</p>'}</section>
       ${R.some(d => d.coment) ? `<section class="sec"><h2>💬 Comentarios</h2>${R.filter(d => d.coment).map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.coment)}</div>`).join('')}</section>` : ''}
       <div class="btnrow"><button class="btn green" id="csv">⬇️ Descargar Excel (CSV)</button><button class="btn ghost" id="reload">🔄 Actualizar</button></div>`;
@@ -752,7 +769,7 @@ async function startAdmin(ak){
   }
   function csv(R){
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Para tomar','Vota por','Para cocinar','Snacks niños','Cena 31','Comentarios'];
+    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Para tomar','Vota por','Para cocinar','Snacks niños','Asado 31 (agregados)','Comentarios'];
     const rows = R.map(d => [d.fam, d.quien, d.email, d.tel, d.miembros.filter(m => m.t === 'a').length, d.miembros.filter(m => m.t === 'n').length,
       d.miembros.map(m => (m.n || '?') + (m.t === 'n' ? ` (niño${m.e ? ', ' + m.e : ''})` : '')).join(', '),
       d.lleg.dia, d.lleg.comida, d.sal.dia, d.sal.comida, d.restr.map(r => r.q + ': ' + r.tipos.concat(r.det ? [r.det] : []).join(', ')).join(' | ') || 'Ninguna',
