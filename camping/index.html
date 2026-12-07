@@ -121,6 +121,8 @@ textarea{resize:vertical;min-height:70px}
 /* tags */
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .tag{background:var(--gold);color:#3a2a00;border-radius:999px;padding:6px 8px 6px 14px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.tags.no .tag{background:#e9e2dc;color:var(--ink)}
+.tags.no .tag::before{content:'🚫'}
 .tag button{border:0;background:rgba(0,0,0,.12);border-radius:50%;width:22px;height:22px;font-size:12px;line-height:1}
 .addrow{display:flex;gap:8px}
 .addrow input{flex:1}
@@ -212,6 +214,7 @@ const COMIDAS = [['desayuno','☕','Desayuno'],['almuerzo','🍽️','Almuerzo']
 const RESTR = ['Vegetariano','Vegano','Celíaco / sin gluten','Sin lactosa','Alergia a frutos secos','Alergia a mariscos','Sin cerdo','Sin picante','Diabetes / sin azúcar','Otra'];
 const ANTOJOS = ['Asado 🥩','Choripanes','Completos','Sopaipillas','Choclo','Sandía 🍉','Mote con huesillo','Malvaviscos en la fogata','Ceviche','Pan amasado','Helado','Huevos revueltos con tocino'];
 const IDEAS_31 = ['Asado a la parrilla 🥩','Cordero al palo','Curanto en olla','Discada','Salmón a la parrilla 🐟','Anticuchos y choripanes','Paila marina en olla','Brochetas de verduras 🌽'];
+const NO_COMER = ['Mariscos','Pescado','Cebolla cruda','Cilantro','Picante','Mayonesa','Aceitunas','Champiñones','Pimentón','Interiores (guatitas, hígado)','Cordero','Palta'];
 const ENSALADAS = ['Chilena (tomate y cebolla)','Lechuga','Papas mayo','Arroz primavera','Quínoa','Repollo con zanahoria','Betarraga','Porotos verdes','Choclo con palta','Fideos fríos','Cuscús','Caprese','Apio con palta','Pepino'];
 const BEBER = ['💧 Agua','🥤 Bebidas','🧃 Jugos','🍺 Cerveza','🍷 Vino tinto','🥂 Vino blanco','🍾 Espumante','🍸 Piscola','🍋 Pisco sour','🥃 Ron o whisky','☕ Café','🍵 Té o hierbas','🧉 Mate','🚫 Nada con alcohol'];
 const SNACKS = [['comun','🛍️','Bolsa grande entre todos','Compramos un mix grande y cada niño va sacando.'],['propio','🎒','Cada familia lleva los suyos','Cada uno sabe lo que comen sus hijos.']];
@@ -240,10 +243,10 @@ const Demo = (() => {
     resp:[
       {token:'ej1', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Familia Ejemplo', quien:'Pía', email:'pia@ejemplo.cl', tel:'', miembros:[{n:'Pía',t:'a'},{n:'Tomás',t:'a'},{n:'Flo',t:'n',e:'4'},{n:'Benja',t:'n',e:'7'}],
         lleg:{dia:'2026-12-31',comida:'once'}, sal:{dia:'2027-01-02',comida:'almuerzo'}, sinRestr:false, restr:[{q:'Flo',tipos:['Sin lactosa'],det:'Puede comer queso de cabra'}],
-        antojos:['Asado 🥩','Sandía 🍉'], ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', ano:'Cordero al palo con ensaladas y pebre', coment:''}},
+        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', ano:'Cordero al palo con ensaladas y pebre', coment:''}},
       {token:'ej2', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Los Ejemplares', quien:'Nico', email:'nico@ejemplo.cl', tel:'', miembros:[{n:'Nico',t:'a'},{n:'Cami',t:'a'},{n:'Agus',t:'n',e:'2'}],
         lleg:{dia:'2026-12-31',comida:'cena'}, sal:{dia:'2027-01-03',comida:'desayuno'}, sinRestr:false, restr:[{q:'Toda la familia',tipos:['Vegetariano'],det:''}],
-        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', ano:'Discada', coment:'Llevamos toldo grande'}}
+        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', ano:'Discada', coment:'Llevamos toldo grande'}}
     ], inv:[], fotos:[]};
   const persist = () => localStorage.setItem(K, JSON.stringify(db));
   const id = () => Math.random().toString(36).slice(2, 12);
@@ -337,7 +340,7 @@ if (DEMO) $('#demoBar').hidden = false;
 })();
 
 /* ================================================================ FORMULARIO */
-function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], ens:'', snack:'', beber:[], beberOtro:'', ano:'', coment:''}; }
+function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], ens:'', snack:'', beber:[], beberOtro:'', ano:'', coment:''}; }
 function startForm(k, token, mine, cfg, fotos, pub){
   let D = mine ? Object.assign(emptyD(), JSON.parse(JSON.stringify(mine))) : emptyD();
   const dias = cfg.dias || [];
@@ -381,11 +384,17 @@ function startForm(k, token, mine, cfg, fotos, pub){
     <div class="chips" id="ensSug" style="margin-top:10px"></div>
     <div class="sub-h" style="margin-top:18px">Ya se anotaron</div><div id="ensList"></div></section>
 
-  <section class="sec s5" id="secAnt"><h2><span class="n">6</span>Sí o sí quiero comer… 🤤</h2>
+  <section class="sec s5" id="secAnt"><h2><span class="n">6</span>Lo que sí… y lo que no 🤤🙅</h2>
+    <div class="sub-h">🤤 Sí o sí quiero comer</div>
     <p class="hint">Lo que no puede faltar en el camping. Escríbelo o toca una idea.</p>
     <div class="tags" id="tags"></div>
     <div class="addrow"><input type="text" id="antIn" maxlength="80" placeholder="Ej: Sopaipillas con pebre"><button class="btn sm" id="antAdd" type="button">Agregar</button></div>
-    <div class="chips" id="antSug" style="margin-top:12px"></div></section>
+    <div class="chips" id="antSug" style="margin-top:12px"></div>
+    <div class="sub-h" style="margin-top:24px">🙅 Pa' los mañosos: prefiero que no haya…</div>
+    <p class="hint">Cosas que no te gustan. No son alergias (esas van en restricciones), solo para no cocinar algo que nadie va a comer.</p>
+    <div class="tags no" id="noTags"></div>
+    <div class="addrow"><input type="text" id="noIn" maxlength="80" placeholder="Ej: Cebolla cruda"><button class="btn sm ghost" id="noAdd" type="button">Agregar</button></div>
+    <div class="chips" id="noSug" style="margin-top:12px"></div></section>
 
   <section class="sec s8" id="secBeb"><h2><span class="n">7</span>¿Qué te gustaría tomar? 🥤</h2>
     <p class="hint">Marca todo lo que te tinca, para comprar bebestibles a gusto de todos.</p>
@@ -501,6 +510,17 @@ function startForm(k, token, mine, cfg, fotos, pub){
   $('#antIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#antAdd').click(); } });
   $('#antSug').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) addAnt(b.dataset.v); });
   $('#tags').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { D.antojos.splice(+b.dataset.i, 1); renderAnt(); } });
+
+  /* --- lo que no --- */
+  function renderNo(){
+    $('#noTags').innerHTML = D.noComer.map((t, i) => `<span class="tag">${esc(t)}<button type="button" data-i="${i}" aria-label="Quitar">✕</button></span>`).join('');
+    $('#noSug').innerHTML = NO_COMER.filter(a => !D.noComer.includes(a)).map(a => `<button class="chip sugg" type="button" data-v="${esc(a)}">+ ${esc(a)}</button>`).join('');
+  }
+  function addNo(t){ t = t.trim(); if (!t || D.noComer.includes(t) || D.noComer.length >= 15) return; D.noComer.push(t); renderNo(); }
+  $('#noAdd').addEventListener('click', () => { addNo($('#noIn').value); $('#noIn').value = ''; $('#noIn').focus(); });
+  $('#noIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#noAdd').click(); } });
+  $('#noSug').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) addNo(b.dataset.v); });
+  $('#noTags').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { D.noComer.splice(+b.dataset.i, 1); renderNo(); } });
   $('#ideaSug').innerHTML = IDEAS_31.map(a => `<button class="chip sugg" type="button" data-v="${esc(a)}">✨ ${esc(a)}</button>`).join('');
   $('#ideaSug').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return;
     const ta = app.querySelector('[data-f=ano]'); ta.value = (ta.value.trim() ? ta.value.trim() + ', ' : '') + b.dataset.v; D.ano = ta.value; });
@@ -543,7 +563,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
   }
   $('#snackVote').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; D.snack = D.snack === b.dataset.v ? '' : b.dataset.v; renderSnack(); });
 
-  renderMems(); renderFechas(); renderRestr(); renderAnt(); renderEns(); renderBeb(); renderSnack();
+  renderMems(); renderFechas(); renderRestr(); renderAnt(); renderNo(); renderEns(); renderBeb(); renderSnack();
 
   /* --- guardar --- */
   function validar(){
@@ -563,6 +583,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
   }
   $('#saveBtn').addEventListener('click', async () => {
     const pend = $('#antIn').value.trim(); if (pend) { addAnt(pend); $('#antIn').value = ''; }
+    const pendNo = $('#noIn').value.trim(); if (pendNo) { addNo(pendNo); $('#noIn').value = ''; }
     if (!validar()) return;
     const btn = $('#saveBtn'); btn.disabled = true; $('#saveMsg').textContent = 'Guardando…';
     let j;
@@ -589,6 +610,7 @@ function summaryHTML(d){
     ${row('🏠 Se van', `${diaTxt(d.sal.dia)} · hasta ${conArt(d.sal.comida)}`)}
     ${row('⚠️ Restricciones', d.restr.length ? d.restr.map(r => `<b>${esc(r.q)}:</b> ${esc(r.tipos.concat(r.det ? [r.det] : []).join(', '))}`).join('<br>') : 'Ninguna 🎉')}
     ${row('🤤 Sí o sí', d.antojos.length ? d.antojos.map(esc).join(', ') : '—')}
+    ${row('🙅 Prefiere que no', (d.noComer || []).length ? d.noComer.map(esc).join(', ') : '—')}
     ${row('🥗 Ensalada 31', esc(d.ens) || '—')}
     ${row('🥤 Para tomar', esc((d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', ')) || '—')}
     ${row('🍪 Snacks niños', d.snack ? esc(SNACKS.find(x => x[0] === d.snack)[2]) : '—')}
@@ -671,6 +693,10 @@ async function startAdmin(ak){
             + otros.map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.beberOtro)}</div>`).join(''); })()}</section>
       <section class="sec s5"><h2>🤤 Sí o sí quieren comer</h2>
         ${ants.length ? ants.map(a => `<div class="li"><b>${esc(a.t)}</b> <span class="pill">${a.n} ${a.n === 1 ? 'familia' : 'familias'}</span><div class="meta">${a.f.map(esc).join(', ')}</div></div>`).join('') : '<p class="hint">Sin antojos todavía.</p>'}</section>
+      <section class="sec"><h2>🙅 Pa' los mañosos</h2>
+        ${(() => { const c = {}; R.forEach(d => (d.noComer || []).forEach(t => { const kk = t.trim().toLowerCase(); (c[kk] = c[kk] || {t:t.trim(), f:[]}).f.push(d.fam); }));
+          const items = Object.values(c).sort((a, b) => b.f.length - a.f.length);
+          return items.map(a => `<div class="li"><b>${esc(a.t)}</b> <span class="pill">${a.f.length} ${a.f.length === 1 ? 'familia' : 'familias'}</span><div class="meta">${a.f.map(esc).join(', ')}</div></div>`).join('') || '<p class="hint">Nadie ha dicho nada todavía.</p>'; })()}</section>
       <section class="sec s6"><h2>🎆 Ideas para la cena del 31</h2>
         ${R.filter(d => d.ano).map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.ano)}</div>`).join('') || '<p class="hint">Sin ideas todavía.</p>'}</section>
       ${R.some(d => d.coment) ? `<section class="sec"><h2>💬 Comentarios</h2>${R.filter(d => d.coment).map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.coment)}</div>`).join('')}</section>` : ''}
@@ -680,11 +706,11 @@ async function startAdmin(ak){
   }
   function csv(R){
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Para tomar','Snacks niños','Cena 31','Comentarios'];
+    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Para tomar','Snacks niños','Cena 31','Comentarios'];
     const rows = R.map(d => [d.fam, d.quien, d.email, d.tel, d.miembros.filter(m => m.t === 'a').length, d.miembros.filter(m => m.t === 'n').length,
       d.miembros.map(m => (m.n || '?') + (m.t === 'n' ? ` (niño${m.e ? ', ' + m.e : ''})` : '')).join(', '),
       d.lleg.dia, d.lleg.comida, d.sal.dia, d.sal.comida, d.restr.map(r => r.q + ': ' + r.tipos.concat(r.det ? [r.det] : []).join(', ')).join(' | ') || 'Ninguna',
-      d.ens || '', d.antojos.join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.ano, d.coment]);
+      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.ano, d.coment]);
     const txt = '﻿' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/csv'}));
     a.download = 'camping-ano-nuevo.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
