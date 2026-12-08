@@ -382,6 +382,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
   app.innerHTML = galleryHTML(fotos) + `
   <div class="intro"><p>${esc(cfg.msg)}</p>
     <span class="lim">👨‍👩‍👧 Basta 1 respuesta por familia</span>
+    <span class="lim">✏️ Responde con lo que sepas hoy: después puedes editarlo con el link que te llega al correo</span>
     ${cfg.limite ? `<span class="lim">📅 Respóndenos idealmente antes del ${diaTxt(cfg.limite)}</span>` : ''}
     ${mine ? `<p style="margin-top:10px;font-weight:500;color:var(--pine)">✏️ Estás editando la inscripción de ${esc(mine.fam)}.</p>` : ''}</div>
 
