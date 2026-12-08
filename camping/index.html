@@ -390,7 +390,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
     <div class="grid2">
       <label class="f">Nombre de la familia *<input type="text" data-f="fam" maxlength="80" placeholder="Ej: Familia Pérez Soto"></label>
       <label class="f">Quién responde<input type="text" data-f="quien" maxlength="80" placeholder="Tu nombre"></label>
-      <label class="f">Correo<input type="email" data-f="email" maxlength="120" placeholder="Para mandarte la confirmación" autocomplete="email"></label>
+      <label class="f">Correo *<input type="email" data-f="email" maxlength="120" placeholder="Te llega el resumen y tu link para editar" autocomplete="email"></label>
       <label class="f">Celular<input type="tel" data-f="tel" maxlength="30" placeholder="+56 9…" autocomplete="tel"></label>
     </div></section>
 
@@ -709,7 +709,8 @@ function startForm(k, token, mine, cfg, fotos, pub){
     app.querySelectorAll('.sec.bad').forEach(s => s.classList.remove('bad'));
     const bad = (id, msg) => { const s = $('#' + id); s.classList.add('bad'); s.scrollIntoView({behavior:'smooth', block:'center'}); toast(msg); return false; };
     if (!D.fam.trim()) return bad('secFam', 'Falta el nombre de la familia');
-    if (D.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(D.email.trim())) return bad('secFam', 'Revisa el correo');
+    if (!D.email.trim()) return bad('secFam', 'Falta el correo: ahí te llega el resumen y tu link para editar 📧');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(D.email.trim())) return bad('secFam', 'Revisa el correo');
     if (!D.miembros.length) return bad('secMem', 'Agrega al menos a una persona');
     if (!D.lleg.dia || !D.lleg.comida || !D.sal.dia || !D.sal.comida) return bad('secFechas', 'Faltan las fechas o las comidas');
     if (slot(D.sal.dia, D.sal.comida) < slot(D.lleg.dia, D.lleg.comida)) return bad('secFechas', 'La salida queda antes de la llegada');
