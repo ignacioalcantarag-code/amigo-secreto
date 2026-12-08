@@ -80,7 +80,7 @@ button{cursor:pointer}
   text-shadow:0 0 18px rgba(251,191,36,.8),0 3px 0 #7c2d12}
 .asado31 p{position:relative;margin:8px auto 0;max-width:42ch;font-size:15px;opacity:.95}
 @media (prefers-reduced-motion:reduce){.asado31::before{animation:none}}
-.s12{--acc:#15803d}
+.s12{--acc:#15803d}.s13{--acc:#b45309}
 .intro .lim + .lim{margin-left:6px}
 .suplist{display:flex;flex-wrap:wrap;gap:8px}
 .supi{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d6e9dc;background:#f3faf5;color:var(--ink);border-radius:999px;padding:7px 8px 7px 13px;font:inherit;font-size:14px;cursor:pointer}
@@ -233,7 +233,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxT1H_95U4-2njABHf570oPnDYf
 
 const COMIDAS = [['desayuno','☕','Desayuno'],['almuerzo','🍽️','Almuerzo'],['once','🫖','Once'],['cena','🌙','Cena']];
 const RESTR = ['Vegetariano','Vegano','Celíaco / sin gluten','Sin lactosa','Alergia a frutos secos','Alergia a mariscos','Sin cerdo','Sin picante','Diabetes / sin azúcar','Otra'];
-const ANTOJOS = ['Asado 🥩','Choripanes','Completos','Sopaipillas','Choclo','Sandía 🍉','Mote con huesillo','Malvaviscos en la fogata','Ceviche','Pan amasado','Helado','Huevos revueltos con tocino'];
+const ANTOJOS = ['Asado 🥩','Choripanes','Completos','Sopaipillas','Choclo','Sandía 🍉','Mote con huesillo','Malvaviscos en la fogata','Huevos revueltos con tocino'];
 const IDEAS_31 = ['Anticuchos y choripanes','Salmón a la parrilla 🐟','Brochetas de verduras 🌽'];
 const NO_COMER = ['Mariscos','Pescado','Cebolla cruda','Cilantro','Picante','Mayonesa','Aceitunas','Champiñones','Pimentón','Interiores (guatitas, hígado)','Cordero','Palta'];
 const PLATOS = [['asado','🥩','Asado'],['tallarines','🍝','Tallarines con salsa de tomate'],['completos','🌭','Completos'],['salmon','🐟','Salmón'],['arroz','🍗','Arroz con pollo a la parrilla'],['hamburguesas','🍔','Hamburguesas']];
@@ -243,7 +243,9 @@ const SUPER = ['🍞 Pan','🥚 Huevos','🥑 Palta','🍅 Tomates','🍌 Fruta'
 const normSup = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const ENSALADAS = ['Chilena (tomate y cebolla)','Lechuga','Papas mayo','Arroz primavera','Quínoa','Repollo con zanahoria','Betarraga','Porotos verdes','Choclo con palta','Fideos fríos','Cuscús','Caprese','Apio con palta','Pepino'];
 const BEBER = ['💧 Agua','🥤 Bebidas','🧃 Jugos','🍺 Cerveza','🍷 Vino tinto','🥂 Vino blanco','🍾 Espumante','🍸 Piscola','🍋 Pisco sour','🥃 Ron o whisky','🧉 Mate','🚫 Nada con alcohol'];
-const DESAYUNO = ['☕ Café de grano o filtrado','☕ Café instantáneo','🍵 Té','🌿 Agüita de hierbas','🥛 Leche','🍫 Leche con chocolate (Milo, Cola Cao)','🌱 Leche vegetal o sin lactosa','🧃 Jugo','🧉 Mate','🥣 Yogurt'];
+const DESAYUNO_COMER = ['🍞 Pan con mantequilla','🥪 Pan con jamón y queso','🥑 Pan con palta','🍓 Pan con mermelada','🥚 Huevos revueltos','🥣 Cereales','🥛 Yogurt','🍌 Fruta'];
+const DESAYUNO_TOMAR = ['☕ Café','🍵 Té','🌿 Agüita de hierbas','🥛 Leche','🍫 Leche con chocolate (Milo, Cola Cao)','🌱 Leche vegetal o sin lactosa','🧃 Jugo','🧉 Mate'];
+const DESAYUNO = DESAYUNO_COMER.concat(DESAYUNO_TOMAR);
 const SNACKS = [['comun','🛍️','Bolsa grande entre todos','Compramos un mix grande y cada niño va sacando.'],['propio','🎒','Cada familia lleva los suyos','Cada uno sabe lo que comen sus hijos.']];
 const normEns = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^ensalada (de |a la )?/, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
@@ -270,10 +272,10 @@ const Demo = (() => {
     resp:[
       {token:'ej1', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Familia Ejemplo', quien:'Pía', email:'pia@ejemplo.cl', tel:'', miembros:[{n:'Pía',t:'a'},{n:'Tomás',t:'a'},{n:'Flo',t:'n',e:'4'},{n:'Benja',t:'n',e:'7'}],
         lleg:{dia:'2026-12-31',comida:'once'}, sal:{dia:'2027-01-02',comida:'almuerzo'}, sinRestr:false, restr:[{q:'Flo',tipos:['Sin lactosa'],det:'Puede comer queso de cabra'}],
-        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', super:['🍞 Pan','🧊 Hielo','Ketchup'], cena31:'asado', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', desayuno:['☕ Café de grano o filtrado','🍫 Leche con chocolate (Milo, Cola Cao)'], desayunoOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
+        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', super:['🍞 Pan','🧊 Hielo','Ketchup'], cena31:'asado', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', desayuno:['🥪 Pan con jamón y queso','🥣 Cereales','☕ Café','🍫 Leche con chocolate (Milo, Cola Cao)'], desayunoOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
       {token:'ej2', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Los Ejemplares', quien:'Nico', email:'nico@ejemplo.cl', tel:'', miembros:[{n:'Nico',t:'a'},{n:'Cami',t:'a'},{n:'Agus',t:'n',e:'2'}],
         lleg:{dia:'2026-12-31',comida:'cena'}, sal:{dia:'2027-01-03',comida:'desayuno'}, sinRestr:false, restr:[{q:'Toda la familia',tipos:['Vegetariano'],det:''}],
-        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', super:['🍞 Pan','🥑 Palta','Leche de avena'], cena31:'salmon', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', desayuno:['🍵 Té','🌱 Leche vegetal o sin lactosa'], desayunoOtro:'Leche de avena', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
+        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','asado'], platosOtros:['Pizza en sartén'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', super:['🍞 Pan','🥑 Palta','Leche de avena'], cena31:'salmon', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', desayuno:['🍵 Té','🌱 Leche vegetal o sin lactosa'], desayunoOtro:'Leche de avena', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
     ], inv:[], fotos:[]};
   const persist = () => localStorage.setItem(K, JSON.stringify(db));
   const id = () => Math.random().toString(36).slice(2, 12);
@@ -282,6 +284,8 @@ const Demo = (() => {
       const admin = p.k === AK; if (!admin && p.k !== GK) return {ok:false, error:'k'};
       const o = {ok:true, cfg:db.cfg, admin, fotos:db.fotos, pub:{ens:[], snack:{comun:0, propio:0}, platos:{}}};
       db.resp.forEach(r => (r.d.platos || []).forEach(k => { o.pub.platos[k] = (o.pub.platos[k] || 0) + 1; }));
+      const po = {}; db.resp.forEach(r => (r.d.platosOtros || []).forEach(t => { const kk = normSup(t); if (kk) (po[kk] = po[kk] || {t, n:0}).n++; }));
+      o.pub.platosOtros = Object.values(po);
       const sp = {}; db.resp.forEach(r => (r.d.super || []).forEach(t => { const kk = normSup(t); if (!kk) return; (sp[kk] = sp[kk] || {t, n:0, mia:false}).n++; if (p.f && r.token === p.f) sp[kk].mia = true; }));
       o.pub.super = Object.values(sp);
       o.pub.cena31 = {}; db.resp.forEach(r => { if (r.d.cena31) o.pub.cena31[r.d.cena31] = (o.pub.cena31[r.d.cena31] || 0) + 1; });
@@ -368,11 +372,11 @@ if (DEMO) $('#demoBar').hidden = false;
   try { j = await apiGet({k, f, fotos:'1'}); } catch (e) { j = null; }
   if (!j || !j.ok) { app.innerHTML = `<div class="intro"><p>🥶 No pude cargar la inscripción. Revisa que el link esté completo o intenta de nuevo en un rato.</p></div>`; return; }
   setHero(j.cfg);
-  startForm(k, j.mine ? f : '', j.mine, j.cfg, j.fotos, Object.assign({ens:[], snack:{comun:0, propio:0}, platos:{}, super:[], cena31:{}, cocinaOtros:[]}, j.pub || {}));
+  startForm(k, j.mine ? f : '', j.mine, j.cfg, j.fotos, Object.assign({ens:[], snack:{comun:0, propio:0}, platos:{}, platosOtros:[], super:[], cena31:{}, cocinaOtros:[]}, j.pub || {}));
 })();
 
 /* ================================================================ FORMULARIO */
-function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], platos:[], cocina:[], cocinaDet:'', super:[], cena31:'', ens:'', snack:'', beber:[], beberOtro:'', desayuno:[], desayunoOtro:'', ano:'', coment:''}; }
+function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], platos:[], platosOtros:[], cocina:[], cocinaDet:'', super:[], cena31:'', ens:'', snack:'', beber:[], beberOtro:'', desayuno:[], desayunoOtro:'', ano:'', coment:''}; }
 function startForm(k, token, mine, cfg, fotos, pub){
   let D = mine ? Object.assign(emptyD(), JSON.parse(JSON.stringify(mine))) : emptyD();
   const dias = cfg.dias || [];
@@ -430,31 +434,35 @@ function startForm(k, token, mine, cfg, fotos, pub){
     <div class="addrow"><input type="text" id="noIn" maxlength="80" placeholder="Ej: Cebolla cruda"><button class="btn sm ghost" id="noAdd" type="button">Agregar</button></div>
     <div class="chips" id="noSug" style="margin-top:12px"></div></section>
 
-  <section class="sec s8" id="secBeb"><h2><span class="n">7</span>¿Qué te gustaría tomar? 🥤</h2>
-    <p class="hint">Marca todo lo que te tinca, para comprar bebestibles a gusto de todos.</p>
-    <div class="sub-h">☕ Al desayuno</div>
-    <p class="hint">¿Qué te gusta tomar en la mañana?</p>
-    <div class="chips" id="desChips"></div>
-    <input type="text" data-f="desayunoOtro" maxlength="200" placeholder="Otra cosa (ej: café descafeinado, leche de almendras…)" style="margin-top:12px">
-    <div class="sub-h" style="margin-top:24px">🥂 En el día y en la noche</div>
+  <section class="sec s13" id="secDes"><h2><span class="n">7</span>El desayuno ☕🥐</h2>
+    <p class="hint">¿Qué te gusta tomar y comer en la mañana? Marca todo lo que quieras, para comprar a gusto de todos.</p>
+    <div class="sub-h">🥪 Para comer</div>
+    <div class="chips" id="desComer"></div>
+    <div class="sub-h" style="margin-top:18px">☕ Para tomar</div>
+    <div class="chips" id="desTomar"></div>
+    <input type="text" data-f="desayunoOtro" maxlength="200" placeholder="Otra cosa (ej: café descafeinado, pan integral, granola…)" style="margin-top:12px"></section>
+
+  <section class="sec s8" id="secBeb"><h2><span class="n">8</span>¿Qué te gustaría tomar? 🥤</h2>
+    <p class="hint">En el día y en la noche. Marca todo lo que te tinca, para comprar bebestibles a gusto de todos.</p>
     <div class="chips" id="bebChips"></div>
     <input type="text" data-f="beberOtro" maxlength="200" placeholder="Otra cosa (ej: cerveza sin alcohol, leche para los niños…)" style="margin-top:12px"></section>
 
-  <section class="sec s10" id="secPlatos"><h2><span class="n">8</span>Votación: ¿qué cocinamos? 🍳</h2>
+  <section class="sec s10" id="secPlatos"><h2><span class="n">9</span>Votación: ¿qué cocinamos? 🍳</h2>
     <p class="hint">Marca todas las comidas que te gustaría que hiciéramos en el camping. Las más votadas entran al menú.</p>
-    <div class="vote grid" id="platosVote"></div></section>
+    <div class="vote grid" id="platosVote"></div>
+    <div class="addrow" id="platoOtroRow" hidden style="margin-top:10px"><input type="text" id="platoOtroIn" maxlength="60" placeholder="Ej: Pizza en sartén"><button class="btn sm" id="platoOtroAdd" type="button">Agregar</button></div></section>
 
-  <section class="sec s9" id="secSnack"><h2><span class="n">9</span>Votación: snacks de los niños 🍪</h2>
+  <section class="sec s9" id="secSnack"><h2><span class="n">10</span>Votación: snacks de los niños 🍪</h2>
     <p class="hint">¿Cómo prefieres que manejemos los snacks de los niños?</p>
     <div class="vote" id="snackVote"></div></section>
 
-  <section class="sec s11" id="secCocina"><h2><span class="n">10</span>¿Con qué cocinamos? 🔥</h2>
+  <section class="sec s11" id="secCocina"><h2><span class="n">11</span>¿Con qué cocinamos? 🔥</h2>
     <p class="hint">¿Tienen cocinilla o algo para cocinar que puedan llevar al camping? Marca todo lo que tengan.</p>
     <div class="chips" id="cocChips"></div>
     <div class="addrow" id="cocOtroRow" hidden style="margin-top:10px"><input type="text" id="cocOtroIn" maxlength="60" placeholder="Ej: Plancha para hamburguesas"><button class="btn sm" id="cocOtroAdd" type="button">Agregar</button></div>
     <input type="text" data-f="cocinaDet" maxlength="200" placeholder="Detalle (ej: cocinilla de 2 platos con un balón de gas)" style="margin-top:12px"></section>
 
-  <section class="sec s12" id="secSuper"><h2><span class="n">11</span>Lista del súper 🛒</h2>
+  <section class="sec s12" id="secSuper"><h2><span class="n">12</span>Lista del súper 🛒</h2>
     <p class="hint">¿Qué te gustaría que compremos? Agrega lo que quieras. Si algo ya está en la lista, tócalo para sumarte y así vemos qué es lo más pedido.</p>
     <div class="tags" id="supTags"></div>
     <div class="addrow"><input type="text" id="supIn" maxlength="60" placeholder="Ej: Ketchup"><button class="btn sm" id="supAdd" type="button">Agregar</button></div>
@@ -463,7 +471,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
     <div class="sub-h" style="margin-top:20px">💡 Ideas</div>
     <div class="chips" id="supSug"></div></section>
 
-  <section class="sec s6" id="sec31"><h2><span class="n">12</span>La cena del 31 🎆</h2>
+  <section class="sec s6" id="sec31"><h2><span class="n">13</span>La cena del 31 🎆</h2>
     <div class="asado31">
       <div class="emb" aria-hidden="true"><span class="fire">🔥</span><span class="meat">🥩</span><span class="fire">🔥</span></div>
       <div class="big">¿Qué cenamos el 31?</div>
@@ -617,8 +625,9 @@ function startForm(k, token, mine, cfg, fotos, pub){
   $('#bebChips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const t = b.dataset.v, a = D.beber;
     a.includes(t) ? a.splice(a.indexOf(t), 1) : a.push(t); renderBeb(); });
   if (!Array.isArray(D.desayuno)) D.desayuno = [];
-  function renderDes(){ $('#desChips').innerHTML = DESAYUNO.map(t => `<button class="chip" type="button" data-v="${esc(t)}" aria-pressed="${D.desayuno.includes(t)}">${esc(t)}</button>`).join(''); }
-  $('#desChips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const t = b.dataset.v, a = D.desayuno;
+  function renderDes(){ const ch = arr => arr.map(t => `<button class="chip" type="button" data-v="${esc(t)}" aria-pressed="${D.desayuno.includes(t)}">${esc(t)}</button>`).join('');
+    $('#desComer').innerHTML = ch(DESAYUNO_COMER); $('#desTomar').innerHTML = ch(DESAYUNO_TOMAR); }
+  $('#secDes').addEventListener('click', e => { if (!e.target.closest('.chips')) return; const b = e.target.closest('[data-v]'); if (!b) return; const t = b.dataset.v, a = D.desayuno;
     a.includes(t) ? a.splice(a.indexOf(t), 1) : a.push(t); renderDes(); });
   renderDes();
 
@@ -635,15 +644,39 @@ function startForm(k, token, mine, cfg, fotos, pub){
 
   /* --- votación de comidas --- */
   const platosBase = {}; PLATOS.forEach(([k]) => { platosBase[k] = (pub.platos[k] || 0) - (mine && (mine.platos || []).includes(k) ? 1 : 0); });
+  if (!Array.isArray(D.platosOtros)) D.platosOtros = [];
+  const otroBase = {}; (pub.platosOtros || []).forEach(x => { const kk = normSup(x.t); if (!kk) return;
+    const yo = mine && (mine.platosOtros || []).some(t => normSup(t) === kk) ? 1 : 0;
+    otroBase[kk] = {t: (otroBase[kk] && otroBase[kk].t) || x.t, n: (otroBase[kk] ? otroBase[kk].n : 0) + x.n - yo}; });
+  const votoOtro = kk => D.platosOtros.some(t => normSup(t) === kk);
+  function otrosItems(){
+    const m = {}; Object.entries(otroBase).forEach(([kk, x]) => { if (x.n > 0) m[kk] = {t:x.t, n:x.n}; });
+    D.platosOtros.forEach(t => { const kk = normSup(t); if (!kk) return; m[kk] = m[kk] ? {t:m[kk].t, n:m[kk].n + 1} : {t, n:1}; });
+    return Object.entries(m);
+  }
   function renderPlatos(){
     const v = {}; PLATOS.forEach(([k]) => { v[k] = platosBase[k] + (D.platos.includes(k) ? 1 : 0); });
-    const max = Math.max(1, ...Object.values(v));
-    $('#platosVote').innerHTML = PLATOS.map(([k, ic, t]) => { const sel = D.platos.includes(k);
-      return `<button class="vopt" type="button" data-v="${k}" aria-pressed="${sel}"><span class="ic">${ic}</span><b>${t}</b><small>${sel ? '✓ tu voto' : 'Toca para votar'}</small>
-        <span class="bar"><i style="width:${Math.round(100 * v[k] / max)}%"></i></span><span class="pct">${v[k]} voto${v[k] === 1 ? '' : 's'}</span></button>`; }).join('');
+    const ot = otrosItems();
+    const max = Math.max(1, ...Object.values(v), ...ot.map(([, x]) => x.n));
+    const card = (attr, ic, t, sel, n) => `<button class="vopt" type="button" ${attr} aria-pressed="${sel}"><span class="ic">${ic}</span><b>${esc(t)}</b><small>${sel ? '✓ tu voto' : 'Toca para votar'}</small>
+        <span class="bar"><i style="width:${Math.round(100 * n / max)}%"></i></span><span class="pct">${n} voto${n === 1 ? '' : 's'}</span></button>`;
+    $('#platosVote').innerHTML = PLATOS.map(([k, ic, t]) => card(`data-v="${k}"`, ic, t, D.platos.includes(k), v[k])).join('')
+      + ot.map(([kk, x]) => card(`data-o="${esc(kk)}" data-t="${esc(x.t)}"`, '🍽️', x.t, votoOtro(kk), x.n)).join('')
+      + `<button class="vopt" type="button" id="platoOtroBtn" style="border-style:dashed"><span class="ic">➕</span><b>Otra comida</b><small>Propón algo y queda para que todos voten</small></button>`;
   }
-  $('#platosVote').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const k = b.dataset.v, a = D.platos;
+  function addPlato(t){ t = t.trim(); const kk = normSup(t); if (!kk) return;
+    const base = PLATOS.find(([, , n]) => normSup(n) === kk);
+    if (base) { if (!D.platos.includes(base[0])) D.platos.push(base[0]); }
+    else if (!votoOtro(kk) && D.platosOtros.length < 5) { const ya = otrosItems().find(([k2]) => k2 === kk); D.platosOtros.push(ya ? ya[1].t : t); }
+    $('#platoOtroRow').hidden = true; renderPlatos(); }
+  $('#platosVote').addEventListener('click', e => {
+    if (e.target.closest('#platoOtroBtn')) { $('#platoOtroRow').hidden = false; $('#platoOtroIn').focus(); return; }
+    const o = e.target.closest('[data-o]');
+    if (o) { const kk = o.dataset.o; if (votoOtro(kk)) D.platosOtros = D.platosOtros.filter(t => normSup(t) !== kk); else D.platosOtros.push(o.dataset.t); renderPlatos(); return; }
+    const b = e.target.closest('[data-v]'); if (!b) return; const k = b.dataset.v, a = D.platos;
     a.includes(k) ? a.splice(a.indexOf(k), 1) : a.push(k); renderPlatos(); });
+  $('#platoOtroAdd').addEventListener('click', () => { addPlato($('#platoOtroIn').value); $('#platoOtroIn').value = ''; });
+  $('#platoOtroIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#platoOtroAdd').click(); } });
 
   /* --- con qué cocinamos --- */
   const NADA = COCINA[COCINA.length - 1];
@@ -725,6 +758,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
   $('#saveBtn').addEventListener('click', async () => {
     const pend = $('#antIn').value.trim(); if (pend) { addAnt(pend); $('#antIn').value = ''; }
     const pendNo = $('#noIn').value.trim(); if (pendNo) { addNo(pendNo); $('#noIn').value = ''; }
+    const pendPlato = $('#platoOtroIn').value.trim(); if (pendPlato) { addPlato(pendPlato); $('#platoOtroIn').value = ''; }
     const pendSup = $('#supIn').value.trim(); if (pendSup) { addSup(pendSup); $('#supIn').value = ''; }
     const pendCoc = $('#cocOtroIn').value.trim(); if (pendCoc) { addCoc(pendCoc); $('#cocOtroIn').value = ''; }
     if (!validar()) return;
@@ -737,6 +771,7 @@ function startForm(k, token, mine, cfg, fotos, pub){
     if (!hash.get('f')) history.replaceState(null, '', '#k=' + encodeURIComponent(k) + '&f=' + encodeURIComponent(token));
     pub.ens = otrasEns().concat(D.ens.trim() ? [{fam:D.fam, ens:D.ens.trim(), mia:true}] : []);
     PLATOS.forEach(([kk]) => { pub.platos[kk] = platosBase[kk] + (D.platos.includes(kk) ? 1 : 0); });
+    pub.platosOtros = otrosItems().map(([, x]) => x);
     pub.cena31 = cenaV();
     pub.cocinaOtros = (pub.cocinaOtros || []).concat(D.cocina);
     pub.super = supItems().map(([kk, x]) => ({t:x.t, n:x.n, mia:tengo(kk)}));
@@ -759,9 +794,9 @@ function summaryHTML(d){
     ${row('🤤 Sí o sí', d.antojos.length ? d.antojos.map(esc).join(', ') : '—')}
     ${row('🙅 Prefiere que no', (d.noComer || []).length ? d.noComer.map(esc).join(', ') : '—')}
     ${row('🥗 Ensalada 31', esc(d.ens) || '—')}
-    ${row('☕ Al desayuno', esc((d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', ')) || '—')}
+    ${row('☕ Desayuno', esc((d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', ')) || '—')}
     ${row('🥤 Para tomar', esc((d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', ')) || '—')}
-    ${row('🍳 Vota por', (d.platos || []).length ? d.platos.map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).map(esc).join(', ') : '—')}
+    ${row('🍳 Vota por', (d.platos || []).length + (d.platosOtros || []).length ? d.platos.map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).concat(d.platosOtros || []).map(esc).join(', ') : '—')}
     ${row('🔥 Para cocinar', esc((d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', ')) || '—')}
     ${row('🗳️ Vota cena 31', d.cena31 ? esc((CENA31.find(x => x[0] === d.cena31) || ['','',d.cena31])[2]) : '—')}
     ${row('🛒 Lista del súper', (d.super || []).length ? d.super.map(esc).join(', ') : '—')}
@@ -835,7 +870,7 @@ async function startAdmin(ak){
           return `<div class="li"><b>${esc(d.ens)}</b> <span class="meta">· ${esc(d.fam)}</span>${n > 1 ? ' <span class="pill r">repetida</span>' : ''}</div>`; }).join('') || '<p class="hint">Nadie ha anotado ensalada.</p>'}
         ${R.some(d => !d.ens) ? `<p class="hint" style="margin-top:10px">Sin ensalada: ${R.filter(d => !d.ens).map(d => esc(d.fam)).join(', ')}</p>` : ''}</section>
       <section class="sec s10"><h2>🍳 Votación de comidas</h2>
-        ${PLATOS.map(([kk, ic, t]) => ({ic, t, fs: R.filter(d => (d.platos || []).includes(kk))})).sort((a, b) => b.fs.length - a.fs.length)
+        ${PLATOS.map(([kk, ic, t]) => ({ic, t, fs: R.filter(d => (d.platos || []).includes(kk))})).concat((() => { const c = {}; R.forEach(d => (d.platosOtros || []).forEach(t => { const kk = normSup(t); if (kk) (c[kk] = c[kk] || {ic:'🍽️', t, fs:[]}).fs.push(d); })); return Object.values(c); })()).sort((a, b) => b.fs.length - a.fs.length)
           .map(x => `<div class="li">${x.ic} <b>${esc(x.t)}</b> <span class="pill">${x.fs.length} voto${x.fs.length === 1 ? '' : 's'}</span><div class="meta">${x.fs.map(d => esc(d.fam)).join(', ')}</div></div>`).join('')}</section>
       <section class="sec s11"><h2>🔥 Con qué cocinamos</h2>
         ${(() => { const c = {}; R.forEach(d => (d.cocina || []).forEach(t => { (c[t] = c[t] || []).push(d.fam); }));
@@ -852,7 +887,7 @@ async function startAdmin(ak){
       <section class="sec s9"><h2>🍪 Votación snacks de los niños</h2>
         ${SNACKS.map(([kk, ic, t]) => { const fs = R.filter(d => d.snack === kk); return `<div class="li">${ic} <b>${t}</b> <span class="pill">${fs.length} voto${fs.length === 1 ? '' : 's'}</span><div class="meta">${fs.map(d => esc(d.fam)).join(', ')}</div></div>`; }).join('')}
         ${R.some(d => !d.snack) ? `<p class="hint" style="margin-top:8px">No votaron: ${R.filter(d => !d.snack).map(d => esc(d.fam)).join(', ')}</p>` : ''}</section>
-      <section class="sec s8"><h2>☕ Qué toman al desayuno</h2>
+      <section class="sec s13"><h2>☕ El desayuno</h2>
         ${(() => { const c = {}; R.forEach(d => (d.desayuno || []).forEach(t => { (c[t] = c[t] || []).push(d.fam); }));
           const items = Object.entries(c).sort((a, b) => b[1].length - a[1].length);
           return (items.map(([t, fs]) => `<div class="li"><b>${esc(t)}</b> <span class="pill">${fs.length} ${fs.length === 1 ? 'familia' : 'familias'}</span><div class="meta">${fs.map(esc).join(', ')}</div></div>`).join('') || '<p class="hint">Sin respuestas todavía.</p>')
@@ -882,7 +917,7 @@ async function startAdmin(ak){
     const rows = R.map(d => [d.fam, d.quien, d.email, d.tel, d.miembros.filter(m => m.t === 'a').length, d.miembros.filter(m => m.t === 'n').length,
       d.miembros.map(m => (m.n || '?') + (m.t === 'n' ? ` (niño${m.e ? ', ' + m.e : ''})` : '')).join(', '),
       d.lleg.dia, d.lleg.comida, d.sal.dia, d.sal.comida, d.restr.map(r => r.q + ': ' + r.tipos.concat(r.det ? [r.det] : []).join(', ')).join(' | ') || 'Ninguna',
-      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), (d.platos || []).map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).join(', '), (d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', '), (d.super || []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.cena31 ? (CENA31.find(x => x[0] === d.cena31) || ['','',d.cena31])[2] : '', d.ano, d.coment]);
+      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), (d.platos || []).map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).concat(d.platosOtros || []).join(', '), (d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', '), (d.super || []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.cena31 ? (CENA31.find(x => x[0] === d.cena31) || ['','',d.cena31])[2] : '', d.ano, d.coment]);
     const txt = '﻿' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/csv'}));
     a.download = 'camping-ano-nuevo.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
