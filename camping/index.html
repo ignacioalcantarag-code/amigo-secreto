@@ -80,6 +80,14 @@ button{cursor:pointer}
   text-shadow:0 0 18px rgba(251,191,36,.8),0 3px 0 #7c2d12}
 .asado31 p{position:relative;margin:8px auto 0;max-width:42ch;font-size:15px;opacity:.95}
 @media (prefers-reduced-motion:reduce){.asado31::before{animation:none}}
+.s12{--acc:#15803d}
+.intro .lim + .lim{margin-left:6px}
+.suplist{display:flex;flex-wrap:wrap;gap:8px}
+.supi{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d6e9dc;background:#f3faf5;color:var(--ink);border-radius:999px;padding:7px 8px 7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.supi:hover{border-color:var(--acc)}
+.supi[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.supi .cnt{min-width:24px;height:24px;border-radius:999px;background:#fff;color:var(--acc);font-weight:700;font-size:12px;display:inline-grid;place-items:center;padding:0 6px;border:1.5px solid currentColor}
+.supi .cnt.hot{background:#f59e0b;color:#fff;border-color:#f59e0b}
 .s10{--acc:#c2410c}.s11{--acc:#6b4f2a}
 .vote{display:grid;gap:10px}
 .vote.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -228,8 +236,11 @@ const RESTR = ['Vegetariano','Vegano','Celíaco / sin gluten','Sin lactosa','Ale
 const ANTOJOS = ['Asado 🥩','Choripanes','Completos','Sopaipillas','Choclo','Sandía 🍉','Mote con huesillo','Malvaviscos en la fogata','Ceviche','Pan amasado','Helado','Huevos revueltos con tocino'];
 const IDEAS_31 = ['Anticuchos y choripanes','Salmón a la parrilla 🐟','Brochetas de verduras 🌽'];
 const NO_COMER = ['Mariscos','Pescado','Cebolla cruda','Cilantro','Picante','Mayonesa','Aceitunas','Champiñones','Pimentón','Interiores (guatitas, hígado)','Cordero','Palta'];
-const PLATOS = [['asado','🥩','Asado'],['tallarines','🍝','Tallarines con salsa de tomate'],['completos','🌭','Completos'],['salmon','🐟','Salmón'],['legumbres','🫘','Legumbres (porotos, lentejas, garbanzos)'],['arroz','🍗','Arroz con pollo a la parrilla'],['hamburguesas','🍔','Hamburguesas']];
+const PLATOS = [['asado','🥩','Asado'],['tallarines','🍝','Tallarines con salsa de tomate'],['completos','🌭','Completos'],['salmon','🐟','Salmón'],['arroz','🍗','Arroz con pollo a la parrilla'],['hamburguesas','🍔','Hamburguesas']];
 const COCINA = ['🔥 Cocinilla a gas','🍖 Parrilla','🥘 Disco','🍲 Olla grande','🍳 Sartén grande','☕ Hervidor o tetera','🧊 Cooler','🙅 No llevamos nada para cocinar'];
+const CENA31 = [['asado','🥩','Asado'],['salmon','🐟','Salmón a la parrilla'],['choris','🌭','Anticuchos y choripanes'],['otra','💡','Otra idea (cuéntala abajo)']];
+const SUPER = ['🍞 Pan','🥚 Huevos','🥑 Palta','🍅 Tomates','🍌 Fruta','🧀 Queso','🥓 Jamón','🧈 Mantequilla','🍓 Mermelada','🥣 Cereales','🧊 Hielo','🪵 Carbón','🔥 Leña','🧻 Papel higiénico','🧴 Bloqueador','🦟 Repelente','🗑️ Bolsas de basura','🍽️ Platos y vasos desechables'];
+const normSup = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const ENSALADAS = ['Chilena (tomate y cebolla)','Lechuga','Papas mayo','Arroz primavera','Quínoa','Repollo con zanahoria','Betarraga','Porotos verdes','Choclo con palta','Fideos fríos','Cuscús','Caprese','Apio con palta','Pepino'];
 const BEBER = ['💧 Agua','🥤 Bebidas','🧃 Jugos','🍺 Cerveza','🍷 Vino tinto','🥂 Vino blanco','🍾 Espumante','🍸 Piscola','🍋 Pisco sour','🥃 Ron o whisky','🧉 Mate','🚫 Nada con alcohol'];
 const DESAYUNO = ['☕ Café de grano o filtrado','☕ Café instantáneo','🍵 Té','🌿 Agüita de hierbas','🥛 Leche','🍫 Leche con chocolate (Milo, Cola Cao)','🌱 Leche vegetal o sin lactosa','🧃 Jugo','🧉 Mate','🥣 Yogurt'];
@@ -259,10 +270,10 @@ const Demo = (() => {
     resp:[
       {token:'ej1', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Familia Ejemplo', quien:'Pía', email:'pia@ejemplo.cl', tel:'', miembros:[{n:'Pía',t:'a'},{n:'Tomás',t:'a'},{n:'Flo',t:'n',e:'4'},{n:'Benja',t:'n',e:'7'}],
         lleg:{dia:'2026-12-31',comida:'once'}, sal:{dia:'2027-01-02',comida:'almuerzo'}, sinRestr:false, restr:[{q:'Flo',tipos:['Sin lactosa'],det:'Puede comer queso de cabra'}],
-        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', desayuno:['☕ Café de grano o filtrado','🍫 Leche con chocolate (Milo, Cola Cao)'], desayunoOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
+        antojos:['Asado 🥩','Sandía 🍉'], noComer:['Cilantro'], platos:['asado','completos','salmon'], cocina:['🍖 Parrilla','🧊 Cooler'], cocinaDet:'', super:['🍞 Pan','🧊 Hielo','Ketchup'], cena31:'asado', ens:'Chilena (tomate y cebolla)', snack:'comun', beber:['🍺 Cerveza','🧃 Jugos'], beberOtro:'', desayuno:['☕ Café de grano o filtrado','🍫 Leche con chocolate (Milo, Cola Cao)'], desayunoOtro:'', ano:'Choripanes de entrada y harto pebre', coment:''}},
       {token:'ej2', creado:new Date().toISOString(), act:new Date().toISOString(), d:{fam:'Los Ejemplares', quien:'Nico', email:'nico@ejemplo.cl', tel:'', miembros:[{n:'Nico',t:'a'},{n:'Cami',t:'a'},{n:'Agus',t:'n',e:'2'}],
         lleg:{dia:'2026-12-31',comida:'cena'}, sal:{dia:'2027-01-03',comida:'desayuno'}, sinRestr:false, restr:[{q:'Toda la familia',tipos:['Vegetariano'],det:''}],
-        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','legumbres','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', desayuno:['🍵 Té','🌱 Leche vegetal o sin lactosa'], desayunoOtro:'Leche de avena', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
+        antojos:['Choclo','Malvaviscos en la fogata','Sandía 🍉'], noComer:['Mariscos','Picante'], platos:['tallarines','asado'], cocina:['🔥 Cocinilla a gas','🍲 Olla grande'], cocinaDet:'Cocinilla de 2 platos', super:['🍞 Pan','🥑 Palta','Leche de avena'], cena31:'salmon', ens:'Quínoa', snack:'propio', beber:['🍷 Vino tinto','🧉 Mate'], beberOtro:'', desayuno:['🍵 Té','🌱 Leche vegetal o sin lactosa'], desayunoOtro:'Leche de avena', ano:'Brochetas de verduras para los vegetarianos', coment:'Llevamos toldo grande'}}
     ], inv:[], fotos:[]};
   const persist = () => localStorage.setItem(K, JSON.stringify(db));
   const id = () => Math.random().toString(36).slice(2, 12);
@@ -271,6 +282,10 @@ const Demo = (() => {
       const admin = p.k === AK; if (!admin && p.k !== GK) return {ok:false, error:'k'};
       const o = {ok:true, cfg:db.cfg, admin, fotos:db.fotos, pub:{ens:[], snack:{comun:0, propio:0}, platos:{}}};
       db.resp.forEach(r => (r.d.platos || []).forEach(k => { o.pub.platos[k] = (o.pub.platos[k] || 0) + 1; }));
+      const sp = {}; db.resp.forEach(r => (r.d.super || []).forEach(t => { const kk = normSup(t); if (!kk) return; (sp[kk] = sp[kk] || {t, n:0, mia:false}).n++; if (p.f && r.token === p.f) sp[kk].mia = true; }));
+      o.pub.super = Object.values(sp);
+      o.pub.cena31 = {}; db.resp.forEach(r => { if (r.d.cena31) o.pub.cena31[r.d.cena31] = (o.pub.cena31[r.d.cena31] || 0) + 1; });
+      o.pub.cocinaOtros = []; db.resp.forEach(r => (r.d.cocina || []).forEach(t => { if (!o.pub.cocinaOtros.includes(t)) o.pub.cocinaOtros.push(t); }));
       db.resp.forEach(r => { if (r.d.ens) o.pub.ens.push({fam:r.d.fam, ens:r.d.ens, mia:!!p.f && r.token === p.f}); if (o.pub.snack[r.d.snack] != null) o.pub.snack[r.d.snack]++; });
       if (admin) Object.assign(o, {groupKey:GK, respuestas:db.resp, invitados:db.inv});
       else if (p.f) { const r = db.resp.find(x => x.token === p.f); if (r) o.mine = r.d; }
@@ -353,11 +368,11 @@ if (DEMO) $('#demoBar').hidden = false;
   try { j = await apiGet({k, f, fotos:'1'}); } catch (e) { j = null; }
   if (!j || !j.ok) { app.innerHTML = `<div class="intro"><p>🥶 No pude cargar la inscripción. Revisa que el link esté completo o intenta de nuevo en un rato.</p></div>`; return; }
   setHero(j.cfg);
-  startForm(k, j.mine ? f : '', j.mine, j.cfg, j.fotos, Object.assign({ens:[], snack:{comun:0, propio:0}, platos:{}}, j.pub || {}));
+  startForm(k, j.mine ? f : '', j.mine, j.cfg, j.fotos, Object.assign({ens:[], snack:{comun:0, propio:0}, platos:{}, super:[], cena31:{}, cocinaOtros:[]}, j.pub || {}));
 })();
 
 /* ================================================================ FORMULARIO */
-function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], platos:[], cocina:[], cocinaDet:'', ens:'', snack:'', beber:[], beberOtro:'', desayuno:[], desayunoOtro:'', ano:'', coment:''}; }
+function emptyD(){ return {fam:'', quien:'', email:'', tel:'', miembros:[{n:'',t:'a'},{n:'',t:'a'}], lleg:{dia:'',comida:''}, sal:{dia:'',comida:''}, sinRestr:false, restr:[], antojos:[], noComer:[], platos:[], cocina:[], cocinaDet:'', super:[], cena31:'', ens:'', snack:'', beber:[], beberOtro:'', desayuno:[], desayunoOtro:'', ano:'', coment:''}; }
 function startForm(k, token, mine, cfg, fotos, pub){
   let D = mine ? Object.assign(emptyD(), JSON.parse(JSON.stringify(mine))) : emptyD();
   const dias = cfg.dias || [];
@@ -366,11 +381,12 @@ function startForm(k, token, mine, cfg, fotos, pub){
 
   app.innerHTML = galleryHTML(fotos) + `
   <div class="intro"><p>${esc(cfg.msg)}</p>
+    <span class="lim">👨‍👩‍👧 Basta 1 respuesta por familia</span>
     ${cfg.limite ? `<span class="lim">📅 Respóndenos idealmente antes del ${diaTxt(cfg.limite)}</span>` : ''}
     ${mine ? `<p style="margin-top:10px;font-weight:500;color:var(--pine)">✏️ Estás editando la inscripción de ${esc(mine.fam)}.</p>` : ''}</div>
 
   <section class="sec s1" id="secFam"><h2><span class="n">1</span>Tu familia</h2>
-    <p class="hint">Una inscripción por familia o grupo que llega junto.</p>
+    <p class="hint">Basta 1 respuesta por familia (o grupo que llega junto): que la llene uno solo de ustedes.</p>
     <div class="grid2">
       <label class="f">Nombre de la familia *<input type="text" data-f="fam" maxlength="80" placeholder="Ej: Familia Pérez Soto"></label>
       <label class="f">Quién responde<input type="text" data-f="quien" maxlength="80" placeholder="Tu nombre"></label>
@@ -434,16 +450,27 @@ function startForm(k, token, mine, cfg, fotos, pub){
   <section class="sec s11" id="secCocina"><h2><span class="n">10</span>¿Con qué cocinamos? 🔥</h2>
     <p class="hint">¿Tienen cocinilla o algo para cocinar que puedan llevar al camping? Marca todo lo que tengan.</p>
     <div class="chips" id="cocChips"></div>
+    <div class="addrow" id="cocOtroRow" hidden style="margin-top:10px"><input type="text" id="cocOtroIn" maxlength="60" placeholder="Ej: Plancha para hamburguesas"><button class="btn sm" id="cocOtroAdd" type="button">Agregar</button></div>
     <input type="text" data-f="cocinaDet" maxlength="200" placeholder="Detalle (ej: cocinilla de 2 platos con un balón de gas)" style="margin-top:12px"></section>
 
-  <section class="sec s6" id="sec31"><h2><span class="n">11</span>La cena del 31 🎆</h2>
+  <section class="sec s12" id="secSuper"><h2><span class="n">11</span>Lista del súper 🛒</h2>
+    <p class="hint">¿Qué te gustaría que compremos? Agrega lo que quieras. Si algo ya está en la lista, tócalo para sumarte y así vemos qué es lo más pedido.</p>
+    <div class="tags" id="supTags"></div>
+    <div class="addrow"><input type="text" id="supIn" maxlength="60" placeholder="Ej: Ketchup"><button class="btn sm" id="supAdd" type="button">Agregar</button></div>
+    <div class="sub-h" style="margin-top:22px">🧾 Lo que ya está en la lista</div>
+    <div class="suplist" id="supList"></div>
+    <div class="sub-h" style="margin-top:20px">💡 Ideas</div>
+    <div class="chips" id="supSug"></div></section>
+
+  <section class="sec s6" id="sec31"><h2><span class="n">12</span>La cena del 31 🎆</h2>
     <div class="asado31">
       <div class="emb" aria-hidden="true"><span class="fire">🔥</span><span class="meat">🥩</span><span class="fire">🔥</span></div>
-      <div class="big">¡El 31 hay ASADO!</div>
-      <p>Confirmado y sin votación: sí o sí. Parrilla prendida, carbón al rojo y brindis a las 12 🥂</p>
+      <div class="big">¿Qué cenamos el 31?</div>
+      <p>Pueden votar… pero yo creo que va a ganar el asado jejeje 😏🥩</p>
     </div>
-    <div class="sub-h" style="margin-top:20px">¿Qué más le sumamos al asado?</div>
-    <p class="hint">Agregados, entradas, postre… toda idea es bienvenida.</p>
+    <div class="vote grid" id="cenaVote" style="margin-top:16px"></div>
+    <div class="sub-h" style="margin-top:20px">¿Qué más le sumamos?</div>
+    <p class="hint">Agregados, entradas, postre, o tu idea si votaste por otra… toda idea es bienvenida.</p>
     <textarea data-f="ano" maxlength="600" rows="3" placeholder="Ej: Choripanes de entrada, harto pebre y de postre…"></textarea>
     <div class="chips" id="ideaSug" style="margin-top:10px"></div>
     <label class="f" style="margin-top:18px">Algo más que debamos saber (opcional)<textarea data-f="coment" maxlength="600" rows="2"></textarea></label></section>
@@ -619,13 +646,62 @@ function startForm(k, token, mine, cfg, fotos, pub){
 
   /* --- con qué cocinamos --- */
   const NADA = COCINA[COCINA.length - 1];
-  function renderCoc(){ $('#cocChips').innerHTML = COCINA.map(t => `<button class="chip" type="button" data-v="${esc(t)}" aria-pressed="${D.cocina.includes(t)}">${esc(t)}</button>`).join(''); }
+  const cocOpts = () => { const seen = new Set(COCINA.map(normSup)), extra = [];
+    (pub.cocinaOtros || []).concat(D.cocina).forEach(t => { const kk = normSup(t); if (kk && !seen.has(kk)) { seen.add(kk); extra.push(t); } });
+    return COCINA.slice(0, -1).concat(extra, [NADA]); };
+  function renderCoc(){ $('#cocChips').innerHTML = cocOpts().map(t => `<button class="chip" type="button" data-v="${esc(t)}" aria-pressed="${D.cocina.includes(t)}">${esc(t)}</button>`).join('')
+    + `<button class="chip sugg" type="button" id="cocOtroBtn">➕ Otro</button>`; }
+  function addCoc(t){ t = t.trim(); const kk = normSup(t); if (!kk) return;
+    const ya = cocOpts().find(x => normSup(x) === kk); D.cocina = D.cocina.filter(x => x !== NADA);
+    if (ya) { if (!D.cocina.includes(ya)) D.cocina.push(ya); } else if (D.cocina.length < 10) D.cocina.push(t);
+    $('#cocOtroRow').hidden = true; renderCoc(); }
+  $('#cocChips').addEventListener('click', e => { if (e.target.closest('#cocOtroBtn')) { $('#cocOtroRow').hidden = false; $('#cocOtroIn').focus(); } });
+  $('#cocOtroAdd').addEventListener('click', () => { addCoc($('#cocOtroIn').value); $('#cocOtroIn').value = ''; });
+  $('#cocOtroIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#cocOtroAdd').click(); } });
   $('#cocChips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const t = b.dataset.v;
     if (t === NADA) D.cocina = D.cocina.includes(NADA) ? [] : [NADA];
     else { D.cocina = D.cocina.filter(x => x !== NADA); D.cocina.includes(t) ? D.cocina.splice(D.cocina.indexOf(t), 1) : D.cocina.push(t); }
     renderCoc(); });
 
-  renderPlatos(); renderCoc();
+  /* --- lista del súper --- */
+  if (!Array.isArray(D.super)) D.super = [];
+  const supBase = {}; (pub.super || []).forEach(x => { const kk = normSup(x.t); if (!kk) return;
+    const yo = mine && (mine.super || []).some(t => normSup(t) === kk) ? 1 : 0;
+    supBase[kk] = {t: (supBase[kk] && supBase[kk].t) || x.t, n: (supBase[kk] ? supBase[kk].n : 0) + x.n - yo}; });
+  const tengo = kk => D.super.some(t => normSup(t) === kk);
+  function supItems(){
+    const m = {}; Object.entries(supBase).forEach(([kk, x]) => { if (x.n > 0) m[kk] = {t:x.t, n:x.n}; });
+    D.super.forEach(t => { const kk = normSup(t); if (!kk) return; m[kk] = m[kk] ? {t:m[kk].t, n:m[kk].n + 1} : {t, n:1}; });
+    return Object.entries(m).sort((a, b) => b[1].n - a[1].n || a[1].t.localeCompare(b[1].t));
+  }
+  function renderSup(){
+    $('#supTags').innerHTML = D.super.map((t, i) => `<span class="tag">${esc(t)}<button type="button" data-i="${i}" aria-label="Quitar">✕</button></span>`).join('');
+    const it = supItems();
+    $('#supList').innerHTML = it.map(([kk, x]) => `<button class="supi" type="button" data-k="${esc(kk)}" data-v="${esc(x.t)}" aria-pressed="${tengo(kk)}" title="${tengo(kk) ? 'Lo pediste tú. Toca para quitarte' : 'Toca para sumarte'}">${esc(x.t)}<span class="cnt${x.n > 1 ? ' hot' : ''}">${x.n > 1 ? '×' + x.n : '1'}</span></button>`).join('')
+      || '<p class="hint">Todavía nadie agrega nada. ¡Sé el primero!</p>';
+    $('#supSug').innerHTML = SUPER.filter(a => !tengo(normSup(a))).map(a => `<button class="chip sugg" type="button" data-v="${esc(a)}">+ ${esc(a)}</button>`).join('');
+  }
+  function addSup(t){ t = t.trim(); const kk = normSup(t); if (!kk || tengo(kk) || D.super.length >= 30) return; D.super.push(t); renderSup(); }
+  $('#supAdd').addEventListener('click', () => { addSup($('#supIn').value); $('#supIn').value = ''; $('#supIn').focus(); });
+  $('#supIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#supAdd').click(); } });
+  $('#supSug').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) addSup(b.dataset.v); });
+  $('#supTags').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { D.super.splice(+b.dataset.i, 1); renderSup(); } });
+  $('#supList').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const kk = b.dataset.k;
+    if (tengo(kk)) D.super = D.super.filter(t => normSup(t) !== kk); else addSup(b.dataset.v); renderSup(); });
+
+  /* --- votación cena del 31 --- */
+  if (typeof D.cena31 !== 'string') D.cena31 = '';
+  const cenaBase = {}; CENA31.forEach(([k]) => { cenaBase[k] = ((pub.cena31 || {})[k] || 0) - (mine && mine.cena31 === k ? 1 : 0); });
+  const cenaV = () => { const v = {}; CENA31.forEach(([k]) => { v[k] = cenaBase[k] + (D.cena31 === k ? 1 : 0); }); return v; };
+  function renderCena(){
+    const v = cenaV(), tot = Object.values(v).reduce((a, b) => a + b, 0), lead = Math.max(...Object.values(v));
+    $('#cenaVote').innerHTML = CENA31.map(([k, ic, t]) => { const pct = tot ? Math.round(100 * v[k] / tot) : 0, sel = D.cena31 === k;
+      return `<button class="vopt" type="button" data-v="${k}" aria-pressed="${sel}"><span class="ic">${ic}</span><b>${t}${tot && v[k] === lead ? ' 👑' : ''}</b><small>${sel ? '✓ tu voto' : 'Toca para votar'}</small>
+        <span class="bar"><i style="width:${pct}%"></i></span><span class="pct">${v[k]} voto${v[k] === 1 ? '' : 's'}${tot ? ' · ' + pct + '%' : ''}</span></button>`; }).join('');
+  }
+  $('#cenaVote').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; D.cena31 = D.cena31 === b.dataset.v ? '' : b.dataset.v; renderCena(); });
+
+  renderPlatos(); renderCoc(); renderSup(); renderCena();
   renderMems(); renderFechas(); renderRestr(); renderAnt(); renderNo(); renderEns(); renderBeb(); renderSnack();
 
   /* --- guardar --- */
@@ -647,6 +723,8 @@ function startForm(k, token, mine, cfg, fotos, pub){
   $('#saveBtn').addEventListener('click', async () => {
     const pend = $('#antIn').value.trim(); if (pend) { addAnt(pend); $('#antIn').value = ''; }
     const pendNo = $('#noIn').value.trim(); if (pendNo) { addNo(pendNo); $('#noIn').value = ''; }
+    const pendSup = $('#supIn').value.trim(); if (pendSup) { addSup(pendSup); $('#supIn').value = ''; }
+    const pendCoc = $('#cocOtroIn').value.trim(); if (pendCoc) { addCoc(pendCoc); $('#cocOtroIn').value = ''; }
     if (!validar()) return;
     const btn = $('#saveBtn'); btn.disabled = true; $('#saveMsg').textContent = 'Guardando…';
     let j;
@@ -657,6 +735,9 @@ function startForm(k, token, mine, cfg, fotos, pub){
     if (!hash.get('f')) history.replaceState(null, '', '#k=' + encodeURIComponent(k) + '&f=' + encodeURIComponent(token));
     pub.ens = otrasEns().concat(D.ens.trim() ? [{fam:D.fam, ens:D.ens.trim(), mia:true}] : []);
     PLATOS.forEach(([kk]) => { pub.platos[kk] = platosBase[kk] + (D.platos.includes(kk) ? 1 : 0); });
+    pub.cena31 = cenaV();
+    pub.cocinaOtros = (pub.cocinaOtros || []).concat(D.cocina);
+    pub.super = supItems().map(([kk, x]) => ({t:x.t, n:x.n, mia:tengo(kk)}));
     pub.snack = {comun: votoBase.comun + (D.snack === 'comun' ? 1 : 0), propio: votoBase.propio + (D.snack === 'propio' ? 1 : 0)};
     showDone(k, token, D, j.nuevo, cfg, fotos, pub);
   });
@@ -680,6 +761,8 @@ function summaryHTML(d){
     ${row('🥤 Para tomar', esc((d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', ')) || '—')}
     ${row('🍳 Vota por', (d.platos || []).length ? d.platos.map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).map(esc).join(', ') : '—')}
     ${row('🔥 Para cocinar', esc((d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', ')) || '—')}
+    ${row('🗳️ Vota cena 31', d.cena31 ? esc((CENA31.find(x => x[0] === d.cena31) || ['','',d.cena31])[2]) : '—')}
+    ${row('🛒 Lista del súper', (d.super || []).length ? d.super.map(esc).join(', ') : '—')}
     ${row('🍪 Snacks niños', d.snack ? esc(SNACKS.find(x => x[0] === d.snack)[2]) : '—')}
     ${row('🔥 Asado del 31 +', esc(d.ano) || '—')}
     ${d.coment ? row('💬 Comentarios', esc(d.coment)) : ''}</dl>`;
@@ -757,6 +840,13 @@ async function startAdmin(ak){
           const items = Object.entries(c).sort((a, b) => b[1].length - a[1].length);
           return (items.map(([t, fs]) => `<div class="li"><b>${esc(t)}</b> <span class="pill">${fs.length} ${fs.length === 1 ? 'familia' : 'familias'}</span><div class="meta">${fs.map(esc).join(', ')}</div></div>`).join('') || '<p class="hint">Nadie ha respondido todavía.</p>')
             + R.filter(d => d.cocinaDet).map(d => `<div class="li"><span class="who">${esc(d.fam)}:</span> ${esc(d.cocinaDet)}</div>`).join(''); })()}</section>
+      <section class="sec s6"><h2>🗳️ Votación cena del 31</h2>
+        ${CENA31.map(([kk, ic, t]) => ({ic, t, fs: R.filter(d => d.cena31 === kk)})).sort((a, b) => b.fs.length - a.fs.length)
+          .map(x => `<div class="li">${x.ic} <b>${esc(x.t)}</b> <span class="pill">${x.fs.length} voto${x.fs.length === 1 ? '' : 's'}</span><div class="meta">${x.fs.map(d => esc(d.fam)).join(', ')}</div></div>`).join('')}</section>
+      <section class="sec s12"><h2>🛒 Lista del súper</h2>
+        ${(() => { const c = {}; R.forEach(d => (d.super || []).forEach(t => { const kk = normSup(t); if (!kk) return; (c[kk] = c[kk] || {t, f:[]}).f.push(d.fam); }));
+          const items = Object.values(c).sort((a, b) => b.f.length - a.f.length || a.t.localeCompare(b.t));
+          return items.map(a => `<div class="li"><b>${esc(a.t)}</b> <span class="pill">×${a.f.length}</span><div class="meta">${a.f.map(esc).join(', ')}</div></div>`).join('') || '<p class="hint">Nadie ha agregado nada todavía.</p>'; })()}</section>
       <section class="sec s9"><h2>🍪 Votación snacks de los niños</h2>
         ${SNACKS.map(([kk, ic, t]) => { const fs = R.filter(d => d.snack === kk); return `<div class="li">${ic} <b>${t}</b> <span class="pill">${fs.length} voto${fs.length === 1 ? '' : 's'}</span><div class="meta">${fs.map(d => esc(d.fam)).join(', ')}</div></div>`; }).join('')}
         ${R.some(d => !d.snack) ? `<p class="hint" style="margin-top:8px">No votaron: ${R.filter(d => !d.snack).map(d => esc(d.fam)).join(', ')}</p>` : ''}</section>
@@ -786,11 +876,11 @@ async function startAdmin(ak){
   }
   function csv(R){
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Desayuno','Para tomar','Vota por','Para cocinar','Snacks niños','Asado 31 (agregados)','Comentarios'];
+    const head = ['Familia','Responde','Correo','Celular','Adultos','Niños','Integrantes','Llega','Primera comida','Se va','Última comida','Restricciones','Ensalada 31','Sí o sí','Prefiere que no','Desayuno','Para tomar','Vota por','Para cocinar','Lista súper','Snacks niños','Vota cena 31','Cena 31 (ideas y agregados)','Comentarios'];
     const rows = R.map(d => [d.fam, d.quien, d.email, d.tel, d.miembros.filter(m => m.t === 'a').length, d.miembros.filter(m => m.t === 'n').length,
       d.miembros.map(m => (m.n || '?') + (m.t === 'n' ? ` (niño${m.e ? ', ' + m.e : ''})` : '')).join(', '),
       d.lleg.dia, d.lleg.comida, d.sal.dia, d.sal.comida, d.restr.map(r => r.q + ': ' + r.tipos.concat(r.det ? [r.det] : []).join(', ')).join(' | ') || 'Ninguna',
-      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), (d.platos || []).map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).join(', '), (d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.ano, d.coment]);
+      d.ens || '', d.antojos.join(', '), (d.noComer || []).join(', '), (d.desayuno || []).concat(d.desayunoOtro ? [d.desayunoOtro] : []).join(', '), (d.beber || []).concat(d.beberOtro ? [d.beberOtro] : []).join(', '), (d.platos || []).map(k => (PLATOS.find(x => x[0] === k) || [k,'',k])[2]).join(', '), (d.cocina || []).concat(d.cocinaDet ? [d.cocinaDet] : []).join(', '), (d.super || []).join(', '), d.snack ? SNACKS.find(x => x[0] === d.snack)[2] : '', d.cena31 ? (CENA31.find(x => x[0] === d.cena31) || ['','',d.cena31])[2] : '', d.ano, d.coment]);
     const txt = '﻿' + [head].concat(rows).map(r => r.map(q).join(';')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/csv'}));
     a.download = 'camping-ano-nuevo.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
